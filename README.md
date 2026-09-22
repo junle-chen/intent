@@ -160,20 +160,9 @@ finish. Outputs are saved to `runs/qwen3-8b/math/`.
 <details>
 <summary>Other models and domains</summary>
 
-Recorded training GPU counts in `configs/experiments.json`:
-
-| Model | Actions | Math | Code | Database |
-|---|---:|---:|---:|---:|
-| Qwen3-8B | 4 | 1 | 4 | 1 |
-| Qwen2.5-7B-Instruct | 2 | 1 | 1 | 1 |
-| Llama-3.1-8B-Instruct | 2 | 1 | 1 | 1 |
-| Gemma-4-26B-A4B | 2 | 2 | 2 | 2 |
-
-Service GPUs are additional. Math and Database use a separate Student service;
+Math and Database use a separate Student service;
 Gemma also needs it for Actions and Code. Other Actions/Code recipes use
 Transformers generation and omit the Student service and `--student-port`.
-The standard runner's default gate requires 76,000 MiB free per training GPU.
-Matched SFT uses the same training GPU count as its paired OPSD run.
 
 For Database admission, start the Teacher with
 `--output-root runs/services/teacher`, then use `--domain database` and
@@ -241,8 +230,7 @@ Each mode runs its own baseline. Compare changes within the same model, domain
 and cohort.
 
 Use `--spec configs/experiments.json` for the paper's model/domain recipes.
-It inherits the shared settings from `configs/intent.json`, including training
-seed **42** and evaluation rollout seed **0**. Derive matched SFT from the
+It inherits the shared settings from `configs/intent.json`. Derive matched SFT from the
 corresponding OPSD run's config directory, as shown above.
 
 `extends` is relative to the config file; nested objects merge, while scalar

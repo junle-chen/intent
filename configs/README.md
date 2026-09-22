@@ -3,11 +3,10 @@
 | File | Purpose |
 |---|---|
 | [intent.json](intent.json) | Shared model revisions, User Simulator, data paths, method defaults, vLLM serving and evaluation settings; the starting point for new experiments. |
-| [experiments.json](experiments.json) | Inherits `intent.json` and specifies the recorded model/domain recipes, GPU layouts, admitted-source counts and validation settings. |
+| [experiments.json](experiments.json) | Inherits `intent.json` and specifies the paper's model/domain experiment settings. |
 
 Use `--spec configs/experiments.json` for the paper's model/domain recipes.
-It inherits training seed **42** and evaluation rollout seed **0** from
-`intent.json`; no additional seed configuration is needed.
+Shared settings are inherited from `intent.json`.
 
 `extends` resolves relative to the configuration file. Nested objects merge;
 scalar values and lists replace inherited values. The loader is
@@ -23,28 +22,15 @@ automatic services used by paired OPSD/matched SFT evaluation:
 
 | Section | Settings |
 |---|---|
-| `defaults` | Shared context limit (`max_model_len`: 32768) and manual-service memory fraction (`gpu_memory_utilization`: 0.9). |
-| `student` | Student sequence limit (`max_num_seqs`: 128) and batch token budget (`max_num_batched_tokens`: 65536). |
-| `evaluation` | Automatic-service memory fraction (0.92), default/User sequence limit (64), Assistant sequence limit (`assistant_max_num_seqs`: 96) and batch token budget (65536). |
+| `defaults` | Shared service settings. |
+| `student` | Student service overrides. |
+| `evaluation` | Services launched during paired evaluation. |
 
 Profile values override `defaults`. Student context length still follows the
 training domain's `max_length`; a model/domain `student_vllm_max_num_seqs` setting
 takes precedence over the shared Student default. GPU IDs and ports remain
 command-line choices. `serve_model.py --gpu-memory-utilization` overrides its
 configured memory fraction.
-
-For example, an inherited configuration can lower memory use for both manual
-and automatic services:
-
-```json
-{
-  "extends": "experiments.json",
-  "serving": {
-    "defaults": {"gpu_memory_utilization": 0.85},
-    "evaluation": {"gpu_memory_utilization": 0.85}
-  }
-}
-```
 
 Pass the same `--spec` to `serve_model.py` and `intent_opsd.py` when using an
 override. Matched SFT inherits the serving settings saved with its paired OPSD
