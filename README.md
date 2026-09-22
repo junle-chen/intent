@@ -160,28 +160,31 @@ finish. Outputs are saved to `runs/qwen3-8b/math/`.
 <details>
 <summary>Other models and domains</summary>
 
-Math and Database use a separate Student service;
-Gemma also needs it for Actions and Code. Other Actions/Code recipes use
-Transformers generation and omit the Student service and `--student-port`.
+Start a Student service for Math, Database, and all Gemma runs.
+For other Actions/Code runs, omit the Student service and `--student-port`.
 
-For Database admission, start the Teacher with
-`--output-root runs/services/teacher`, then use `--domain database` and
-`--teacher-provenance runs/services/teacher/provenance.json` in the admission
-command. The record must identify that running Teacher on the same host.
+For Database, start the Teacher with a startup record:
 
-Admission writes model-specific banks under `outputs/admission/`. Preserve them
-along with training reports, histories and adapters for matched SFT. Reuse a bank
-only with its matching model and revision. After changing admission code or
-settings, use a fresh `--admission-root` when generating targets.
+```bash
+python scripts/serve_model.py --spec configs/experiments.json \
+  --role teacher --model Qwen3-8B --gpus 0 --port 8000 \
+  --output-root runs/services/teacher
+```
 
-`experiments.json` preserves the recorded settings and checks admitted-source
-counts. Fresh admission can produce a different cohort; use `intent.json` for a
-new cohort or execution layout. Exact historical replay also needs the original
-Teacher banks, saved trajectories and checkpoints.
+Then prepare targets in another terminal on the same host:
+
+```bash
+python scripts/intent_opsd.py admit --spec configs/experiments.json \
+  --model Qwen3-8B --domain database --teacher-url http://127.0.0.1:8000 \
+  --teacher-provenance runs/services/teacher/provenance.json
+```
 
 </details>
 
 ## Matched SFT
+
+Keep the corresponding OPSD Teacher bank (`outputs/admission/`), training reports,
+saved histories and adapter checkpoints for matched SFT.
 
 After OPSD completes, stop the manually started Student and User services.
 Derive the matched configuration from the saved OPSD run:

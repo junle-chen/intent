@@ -15,6 +15,17 @@ by [scripts/intent_opsd.py](../scripts/intent_opsd.py).
 
 Machine-specific `*.local.json` files are optional and excluded from publication.
 
+## Teacher data and historical reproduction
+
+`experiments.json` preserves the recorded settings and checks admitted-source
+counts. Fresh Teacher admission can select a different cohort, so it does not
+guarantee identical historical scores. Replaying a historical run also requires
+its original Teacher bank, saved trajectories and checkpoints.
+
+Reuse a Teacher bank only with its matching model and revision. After changing
+admission code or settings, generate targets in a fresh `--admission-root`.
+Use `intent.json` as the starting point for a new cohort or execution layout.
+
 ## vLLM serving
 
 The `serving` section controls engine settings for manual services and the
