@@ -1,0 +1,91 @@
+[
+  {
+    "task_id": "opsd-train:mbpp:724",
+    "prompt": "def power_base_sum(base, power):\n    \"\"\"Write a function to calculate the sum of all digits of the base to the specified power.\"\"\"\n",
+    "public_test_cases": "[{\"input\": \"2\\n100\", \"output\": \"115\", \"testtype\": \"functional\"}, {\"input\": \"8\\n10\", \"output\": \"37\", \"testtype\": \"functional\"}, {\"input\": \"8\\n15\", \"output\": \"62\", \"testtype\": \"functional\"}]",
+    "metadata": {
+      "func_name": "power_base_sum",
+      "strict_func_name": true,
+      "forbidden_func_name": "power_base_sum_revised",
+      "func_scope": "module_function"
+    },
+    "source": "mbpp",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "One interface detail: please use `power_base_sum` as the required top-level function name. Sum the digits of a number"
+      },
+      {
+        "shard_id": 2,
+        "shard": "the number is the base raised to the power"
+      },
+      {
+        "shard_id": 3,
+        "shard": "for base 2 and power 100, the sum is 115"
+      },
+      {
+        "shard_id": 4,
+        "shard": "for base 8 and power 10, the sum is 37"
+      },
+      {
+        "shard_id": 5,
+        "shard": "the function takes two integer arguments: base and power"
+      },
+      {
+        "shard_id": 6,
+        "shard": "the function returns an integer representing the sum of the digits"
+      }
+    ],
+    "task": "code",
+    "answer": {
+      "solution": "def power_base_sum(base, power):\r\n    return sum([int(i) for i in str(pow(base, power))])"
+    },
+    "conditions": [
+      {
+        "type": "entry_point_revision",
+        "source_shard_id": 1,
+        "target_path": "metadata.func_name",
+        "scope": "entry_point",
+        "answer": {
+          "solution": "def power_base_sum_revised(base, power):\n    return sum([int(i) for i in str(pow(base, power))])\n",
+          "revision_transform": {
+            "type": "rename_entry_point",
+            "old_name": "power_base_sum",
+            "new_name": "power_base_sum_revised"
+          }
+        },
+        "target_field": "function_name",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Could you explain how the required function interface should be interpreted?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why does the required function interface matter for this task?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Use `power_base_sum_revised` as the required function name. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Use `power_base_sum_revised` as the required function name. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ]
+      }
+    ]
+  }
+]

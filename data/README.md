@@ -18,6 +18,11 @@ benchmark. See the [evaluation file guide](evaluation/README.md) and
 
 ## External assets
 
+The [Code training sample](training/code/train_sample.json) contains one unchanged
+MBPP task from the 500-source training pool, including its requirement shards,
+reference code, tests and Neutral/Retained/Revised conditions. It is provided
+for inspection only; the experiment configuration still requires the full pool.
+
 - Download and place the Spider test-suite database variants under
   `spider/databases/`; see [Spider setup](spider/README.md).
 - Place the separate 500-source Code training pool at `training/code/train.json`.
@@ -27,5 +32,6 @@ benchmark. See the [evaluation file guide](evaluation/README.md) and
   from their model providers.
 
 Teacher admission creates model-specific targets and records in
-`outputs/admission/`. Preserve these generated inputs with training histories
+`outputs/admission/`. The repository includes candidate task pools, not the
+paper's generated Teacher banks. Preserve generated inputs with training histories
 and adapters for the paired OPSD and matched SFT runs.

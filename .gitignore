@@ -134,6 +134,7 @@ node_modules/
 !/data/training/actions/validation.json
 !/data/training/code/
 /data/training/code/*
+!/data/training/code/train_sample.json
 !/data/training/code/validation.json
 !/data/training/database/
 /data/training/database/*

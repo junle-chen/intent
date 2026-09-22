@@ -80,7 +80,9 @@ training and validation pools are separate, under `data/training/`.
 
 Database requires the [Spider SQLite assets](data/spider/README.md).
 Code training requires the separate 500-source pool at
-`data/training/code/train.json`. See the [data guide](data/README.md)
+`data/training/code/train.json`. A [complete sample task](data/training/code/train_sample.json)
+is included for inspecting the format; it does not replace the full training pool.
+See the [data guide](data/README.md)
 for asset preparation and input-file descriptions.
 
 The examples below use **Qwen3-8B / Math**. Matched SFT reuses OPSD's Teacher
