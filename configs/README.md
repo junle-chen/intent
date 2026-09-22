@@ -5,9 +5,9 @@
 | [intent.json](intent.json) | Shared model revisions, User Simulator, data paths, method defaults, vLLM serving and evaluation settings; the starting point for new experiments. |
 | [experiments.json](experiments.json) | Inherits `intent.json` and specifies the recorded model/domain recipes, GPU layouts, admitted-source counts and validation settings. |
 
-Use `experiments.json` for the recorded experiment recipes. For an additional
-seed or learning rate, create a small inherited configuration containing only
-the changed settings; see [Other experiments](../README.md#other-experiments).
+Use `--spec configs/experiments.json` for the paper's model/domain recipes.
+It inherits training seed **42** and evaluation rollout seed **0** from
+`intent.json`; no additional seed configuration is needed.
 
 `extends` resolves relative to the configuration file. Nested objects merge;
 scalar values and lists replace inherited values. The loader is

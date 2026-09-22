@@ -240,20 +240,10 @@ Use the same evaluation command with `--mode accumulation` or `--mode persistenc
 Each mode runs its own baseline. Compare changes within the same model, domain
 and cohort.
 
-For additional experiments, save only the changed settings in an inherited
-configuration, for example `configs/seed43.json`:
-
-```json
-{
-  "extends": "experiments.json",
-  "training": {"seed": 43}
-}
-```
-
-Run with `--spec configs/seed43.json --run-name seed43`. Outputs go to
-`runs/seed43/<model>/<domain>/`. Use the same spec and that run's config directory
-when deriving matched SFT. Reuse the same Teacher bank for seed/learning-rate
-comparisons; the evaluation seed remains unchanged.
+Use `--spec configs/experiments.json` for the paper's model/domain recipes.
+It inherits the shared settings from `configs/intent.json`, including training
+seed **42** and evaluation rollout seed **0**. Derive matched SFT from the
+corresponding OPSD run's config directory, as shown above.
 
 `extends` is relative to the config file; nested objects merge, while scalar
 values and lists replace inherited values. For a new model, extend `intent.json`
