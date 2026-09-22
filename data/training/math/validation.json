@@ -1,0 +1,3566 @@
+[
+  {
+    "question": "A hot air balloon with 200 balloons is blowing up. After about half an hour, 1/5 of the total number of balloons in the hot air balloon have blown up. After another hour, twice the number of balloons that had already blown up also blow up. How many balloons in the hot air balloon remain intact?",
+    "answer": "80",
+    "task_id": "opsd-train:fic-gsm8k-849",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many balloons in the hot air balloon remain intact?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "There is a hot air balloon with 200 balloons that is blowing up."
+      },
+      {
+        "shard_id": 3,
+        "shard": "After about half an hour, 1/5 of the total number of balloons in the hot air balloon have blown up."
+      },
+      {
+        "shard_id": 4,
+        "shard": "After another hour, twice the number of balloons that had already blown up also blow up."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "82",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does initial number of balloons enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is initial number of balloons important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There is a hot air balloon with 205 balloons that is blowing up. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will pass on that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There is a hot air balloon with 205 balloons that is blowing up. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will commit to that revision."
+          }
+        ],
+        "neutral_target": "initial number of balloons"
+      }
+    ]
+  },
+  {
+    "question": "Jim’s bi-weekly gross pay is $1120.  He automatically has 25% of his paycheck go into his retirement account.  They also take $100.00 out of each paycheck for taxes.  After money is taken out for retirement and taxes, how much money will be on Jim’s paycheck?",
+    "answer": "740",
+    "task_id": "opsd-train:fic-gsm8k-5373",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how much money will be on Jim’s paycheck after retirement and taxes"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Jim’s bi-weekly gross pay is $1120."
+      },
+      {
+        "shard_id": 3,
+        "shard": "He automatically has 25% of his paycheck go into his retirement account."
+      },
+      {
+        "shard_id": 4,
+        "shard": "They also take $100.00 out of each paycheck for taxes."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "739",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the tax deduction amount enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the tax deduction amount important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "They also take $101 out of each paycheck for taxes. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Scrap that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "They also take $101 out of each paycheck for taxes. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Endorse that adjustment."
+          }
+        ],
+        "neutral_target": "the tax deduction amount"
+      }
+    ]
+  },
+  {
+    "question": "Bald Mountain received 1.5 meters of snow last week. During a blizzard, Billy Mountain received 3.5 meters of snow and Mount Pilot received 126 centimeters of snow. How many more centimeters of snow did Billy Mountain and Mount Pilot have then Bald Mountain?",
+    "answer": "326",
+    "task_id": "opsd-train:fic-gsm8k-3132",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many more centimeters of snow did Billy Mountain and Mount Pilot have than Bald Mountain?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "During a blizzard, Billy Mountain received 3.5 meters of snow"
+      },
+      {
+        "shard_id": 3,
+        "shard": "and Mount Pilot received 126 centimeters of snow."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Bald Mountain received 1.5 meters of snow last week."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "336",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Billy Mountain's snowfall amount enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Billy Mountain's snowfall amount important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "During a blizzard, Billy Mountain received 3.6 meters of snow. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Never mind that last change."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "During a blizzard, Billy Mountain received 3.6 meters of snow. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Affirmative on that request."
+          }
+        ],
+        "neutral_target": "Billy Mountain's snowfall amount"
+      }
+    ]
+  },
+  {
+    "question": "Celina enjoys hiking in the mountains. Due to a lack of proper equipment, she decided to order a new pair of boots, a flashlight, and a special hoodie. The hoodie cost $80 and the flashlight was only 20% of that price. The pair of boots cost was $110, but due to a special promotion, Celina was able to buy them 10% cheaper. How much did Celina spend in total on the above-mentioned equipment?",
+    "answer": "195",
+    "task_id": "opsd-train:fic-gsm8k-1075",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate total cost of hiking equipment"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The hoodie cost $80"
+      },
+      {
+        "shard_id": 3,
+        "shard": "The flashlight was only 20% of that price"
+      },
+      {
+        "shard_id": 4,
+        "shard": "The pair of boots cost was $110"
+      },
+      {
+        "shard_id": 5,
+        "shard": "Celina was able to buy them 10% cheaper"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "201",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the cost of the hoodie enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the cost of the hoodie important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The hoodie cost $85. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Skip that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The hoodie cost $85. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Confirm that revision."
+          }
+        ],
+        "neutral_target": "the cost of the hoodie"
+      }
+    ]
+  },
+  {
+    "question": "There is very little car traffic on Happy Street. During the week, most cars pass it on Tuesday - 25. On Monday, 20% less than on Tuesday, and on Wednesday, 2 more cars than on Monday. On Thursday and Friday, it is about 10 cars each day. On the weekend, traffic drops to 5 cars per day. How many cars travel down Happy Street from Monday through Sunday?",
+    "answer": "97",
+    "task_id": "opsd-train:fic-gsm8k-107",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many cars travel down Happy Street from Monday through Sunday?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "During the week, most cars pass it on Tuesday - 25."
+      },
+      {
+        "shard_id": 3,
+        "shard": "On Monday, 20% less than on Tuesday"
+      },
+      {
+        "shard_id": 4,
+        "shard": "and on Wednesday, 2 more cars than on Monday."
+      },
+      {
+        "shard_id": 5,
+        "shard": "On Thursday and Friday, it is about 10 cars each day."
+      },
+      {
+        "shard_id": 6,
+        "shard": "On the weekend, traffic drops to 5 cars per day."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "98",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Wednesday's car count increment over Monday enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Wednesday's car count increment over Monday important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and on Wednesday, 3 more cars than on Monday. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I am against that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and on Wednesday, 3 more cars than on Monday. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I agree with that revision."
+          }
+        ],
+        "neutral_target": "Wednesday's car count increment over Monday"
+      }
+    ]
+  },
+  {
+    "question": "Jenn is saving up money to buy a bike. She has 5 jars full of quarters. Each jar can hold 160 quarters. If the bike costs 180 dollars, how much money will she have left over after buying it?",
+    "answer": "20",
+    "task_id": "opsd-train:fic-gsm8k-4199",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how much money will she have left over after buying it?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The bike costs 180 dollars."
+      },
+      {
+        "shard_id": 3,
+        "shard": "She has 5 jars full of quarters."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Each jar can hold 160 quarters."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Jenn is saving up money to buy a bike."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "19",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the cost of the bike enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the cost of the bike important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The bike costs 181 dollars. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Cancel that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The bike costs 181 dollars. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Take the proposed requirement."
+          }
+        ],
+        "neutral_target": "the cost of the bike"
+      }
+    ]
+  },
+  {
+    "question": "Fern is checking IDs to get into an R-rated movie. She denied 20% of the 120 kids from Riverside High, 70% of the 90 kids from West Side High, and half the 50 kids from Mountaintop High. How many kids got into the movie?",
+    "answer": "148",
+    "task_id": "opsd-train:fic-gsm8k-140",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many kids got into the movie?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "She denied 20% of the 120 kids from Riverside High"
+      },
+      {
+        "shard_id": 3,
+        "shard": "She denied 70% of the 90 kids from West Side High"
+      },
+      {
+        "shard_id": 4,
+        "shard": "She denied half the 50 kids from Mountaintop High."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Fern is checking IDs to get into an R-rated movie."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "149",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of kids from Mountaintop High enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of kids from Mountaintop High important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She denied half the 52 kids from Mountaintop High. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Cancel that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She denied half the 52 kids from Mountaintop High. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Take the proposed requirement."
+          }
+        ],
+        "neutral_target": "number of kids from Mountaintop High"
+      }
+    ]
+  },
+  {
+    "question": "An online website offers a flat rate shipping price of $5.00 if the purchase is below $50.00.  If it's above $50.00 then they will charge 20% of the purchase price for shipping.  Thomas orders 3 shirts for $12.00 each, a pack of socks for $5.00, 2 pairs of shorts for $15.00 each and a pair of swim trunks for $14.00  How much will his total bill be, including shipping?",
+    "answer": "102",
+    "task_id": "opsd-train:fic-gsm8k-6311",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate Thomas's total bill including shipping"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Thomas orders 3 shirts for $12.00 each"
+      },
+      {
+        "shard_id": 3,
+        "shard": "He also orders 2 pairs of shorts for $15.00 each"
+      },
+      {
+        "shard_id": 4,
+        "shard": "He buys a pack of socks for $5.00"
+      },
+      {
+        "shard_id": 5,
+        "shard": "He also gets a pair of swim trunks for $14.00"
+      },
+      {
+        "shard_id": 6,
+        "shard": "The website offers a flat rate shipping price of $5.00 if the purchase is below $50.00"
+      },
+      {
+        "shard_id": 7,
+        "shard": "If the purchase is above $50.00, they will charge 20% of the purchase price for shipping"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "114",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of shirts ordered enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of shirts ordered important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Thomas orders 4 shirts for $12.00 each. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Cancel that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Thomas orders 4 shirts for $12.00 each. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Take the proposed requirement."
+          }
+        ],
+        "neutral_target": "number of shirts ordered"
+      }
+    ]
+  },
+  {
+    "question": "Rosalina receives gifts from three people on her wedding day. How many gifts did she get if Emilio gave 11 gifts, Jorge gave 6 gifts, and Pedro gave 4 gifts?",
+    "answer": "21",
+    "task_id": "opsd-train:fic-gsm8k-5366",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many gifts did Rosalina get?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Emilio gave 11 gifts."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Jorge gave 6 gifts."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Pedro gave 4 gifts."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Rosalina receives gifts from three people on her wedding day."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "22",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Emilio's gift count enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Emilio's gift count important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Emilio gave 12 gifts. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I take that revision back."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Emilio gave 12 gifts. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Sign off on that revision."
+          }
+        ],
+        "neutral_target": "Emilio's gift count"
+      }
+    ]
+  },
+  {
+    "question": "Macey saves to buy herself a shirt that costs $3. She was able to save $1.50 already. How many weeks does she need to save for the remaining amount if she saves $0.50 per week?",
+    "answer": "3",
+    "task_id": "opsd-train:fic-gsm8k-3679",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many weeks does she need to save for the remaining amount"
+      },
+      {
+        "shard_id": 2,
+        "shard": "She saves $0.50 per week."
+      },
+      {
+        "shard_id": 3,
+        "shard": "The shirt costs $3."
+      },
+      {
+        "shard_id": 4,
+        "shard": "She has already saved $1.50."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 3,
+        "target_path": "shards[shard_id=3].shard",
+        "scope": "single_field",
+        "answer": "5",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the cost of the shirt enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the cost of the shirt important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The shirt costs $4. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Please drop that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The shirt costs $4. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Please proceed with that revision."
+          }
+        ],
+        "neutral_target": "the cost of the shirt"
+      }
+    ]
+  },
+  {
+    "question": "Lara is a contestant on a fun game show where she needs to navigate an inflated bouncy house obstacle course. First she needs to carry a backpack full of treasure through the obstacle course and set it down on the other side, which she does in 7 minutes and 23 seconds. Second, she needs to crank open the door to the obstacle course so she can go back through, which takes her 73 seconds. After she gets through the door she traverses the obstacle course again and makes it out faster without the backpack, in 5 minutes and 58 seconds. How many seconds total does it take her to complete the obstacle course?",
+    "answer": "874",
+    "task_id": "opsd-train:fic-gsm8k-3411",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate total seconds to complete obstacle course"
+      },
+      {
+        "shard_id": 2,
+        "shard": "First she needs to carry a backpack full of treasure through the obstacle course and set it down on the other side, which she does in 7 minutes and 23 seconds."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Second, she needs to crank open the door to the obstacle course so she can go back through, which takes her 73 seconds."
+      },
+      {
+        "shard_id": 4,
+        "shard": "After she gets through the door she traverses the obstacle course again and makes it out faster without the backpack, in 5 minutes and 58 seconds."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "875",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does time for first obstacle course traversal enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is time for first obstacle course traversal important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "First she needs to carry a backpack full of treasure through the obstacle course and set it down on the other side, which she does in 7 minutes and 24 seconds. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will pass on that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "First she needs to carry a backpack full of treasure through the obstacle course and set it down on the other side, which she does in 7 minutes and 24 seconds. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will commit to that revision."
+          }
+        ],
+        "neutral_target": "time for first obstacle course traversal"
+      }
+    ]
+  },
+  {
+    "question": "There are 15 tables in the school's cafeteria. Each table can seat 10 people. Usually, only 1/10 of the seats are left unseated. How many seats are usually taken?",
+    "answer": "135",
+    "task_id": "opsd-train:fic-gsm8k-4357",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many seats are usually taken?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Usually, only 1/10 of the seats are left unseated."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Each table can seat 10 people."
+      },
+      {
+        "shard_id": 4,
+        "shard": "There are 15 tables in the school's cafeteria."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "144",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the number of tables in the cafeteria enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the number of tables in the cafeteria important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There are 16 tables in the school's cafeteria. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision does not work for me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There are 16 tables in the school's cafeteria. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision works for me."
+          }
+        ],
+        "neutral_target": "the number of tables in the cafeteria"
+      }
+    ]
+  },
+  {
+    "question": "Jacoby wants to save money for a trip to Brickville. He needs to have $5000 total to go on his trip. He works a job earning $20 per hour and works 10 hours. He then finds he can sell cookies for $4 each, and he sells 24 pieces of cookies. With the money he has so far, he buys a lottery ticket for $10 and wins $500. Finally, he gets $500 from both of his sisters as a gift. How much more, in dollars, does Jacob need to go to Brickville?",
+    "answer": "3214",
+    "task_id": "opsd-train:fic-gsm8k-3714",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much more money does Jacob need for his trip to Brickville?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Jacob needs to have $5000 total to go on his trip."
+      },
+      {
+        "shard_id": 3,
+        "shard": "He works a job earning $20 per hour and works 10 hours."
+      },
+      {
+        "shard_id": 4,
+        "shard": "He then finds he can sell cookies for $4 each, and he sells 24 pieces of cookies."
+      },
+      {
+        "shard_id": 5,
+        "shard": "With the money he has so far, he buys a lottery ticket for $10 and wins $500."
+      },
+      {
+        "shard_id": 6,
+        "shard": "Finally, he gets $500 from both of his sisters as a gift."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "3215",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does total trip cost enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is total trip cost important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Jacob needs to have $5001 total to go on his trip. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Jacob needs to have $5001 total to go on his trip. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "total trip cost"
+      }
+    ]
+  },
+  {
+    "question": "There is 80 mg of caffeine in a cup of coffee. Lisa does not want to drink more than 200 mg of caffeine per day. If she drinks three cups of coffee, how many milligrams of coffee did Lisa drink over her goal?",
+    "answer": "40",
+    "task_id": "opsd-train:fic-gsm8k-5210",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many milligrams of coffee did Lisa drink over her goal?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "If she drinks three cups of coffee"
+      },
+      {
+        "shard_id": 3,
+        "shard": "There is 80 mg of caffeine in a cup of coffee"
+      },
+      {
+        "shard_id": 4,
+        "shard": "Lisa does not want to drink more than 200 mg of caffeine per day"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 3,
+        "target_path": "shards[shard_id=3].shard",
+        "scope": "single_field",
+        "answer": "43",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does caffeine content per cup of coffee enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is caffeine content per cup of coffee important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There is 81 mg of caffeine in a cup of coffee. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Never mind that last change."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There is 81 mg of caffeine in a cup of coffee. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Affirmative on that request."
+          }
+        ],
+        "neutral_target": "caffeine content per cup of coffee"
+      }
+    ]
+  },
+  {
+    "question": "Three times as many children as adults attend a concert on Saturday. An adult ticket costs $7 and a child's ticket costs $3. The theater collected a total of $6,000. How many people bought tickets?",
+    "answer": "1500",
+    "task_id": "opsd-train:fic-gsm8k-4952",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many people bought tickets?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The theater collected a total of $6,000."
+      },
+      {
+        "shard_id": 3,
+        "shard": "An adult ticket costs $7"
+      },
+      {
+        "shard_id": 4,
+        "shard": "and a child's ticket costs $3."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Three times as many children as adults attend a concert on Saturday."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "1875",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does child ticket price enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is child ticket price important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and a child's ticket costs $4. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision does not work for me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and a child's ticket costs $4. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision works for me."
+          }
+        ],
+        "neutral_target": "child ticket price"
+      }
+    ]
+  },
+  {
+    "question": "Faith is getting paid $13.50 per hour. She normally works 8 hours a day, 5 days a week, plus 2 hours of overtime per day. How much will she earn by the end of the week?",
+    "answer": "675",
+    "task_id": "opsd-train:fic-gsm8k-1780",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much will Faith earn by the end of the week?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Faith is getting paid $13.50 per hour."
+      },
+      {
+        "shard_id": 3,
+        "shard": "She normally works 8 hours a day."
+      },
+      {
+        "shard_id": 4,
+        "shard": "She works plus 2 hours of overtime per day."
+      },
+      {
+        "shard_id": 5,
+        "shard": "She works 5 days a week."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 5,
+        "target_path": "shards[shard_id=5].shard",
+        "scope": "single_field",
+        "answer": "810",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of work days per week enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of work days per week important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She works 6 days a week. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Never mind that last change."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She works 6 days a week. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Affirmative on that request."
+          }
+        ],
+        "neutral_target": "number of work days per week"
+      }
+    ]
+  },
+  {
+    "question": "Mark was caught speeding and the judge wants to make an example out of him. The base fine for speeding is $50 but additional penalties apply in this case.  The fine is increased by $2 for every mile per hour Mark was going over the speed limit. He was going 75 miles per hour in a 30 mile per hour zone. The fine is also doubled because he was in a school zone. Finally, the judge makes Mark pay $300 in court costs and he also has to pay his lawyer $80/hour for three hours of work. How much does Mark owe for this speeding ticket?",
+    "answer": "820",
+    "task_id": "opsd-train:fic-gsm8k-617",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much does Mark owe for this speeding ticket?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "He was going 75 miles per hour in a 30 mile per hour zone."
+      },
+      {
+        "shard_id": 3,
+        "shard": "The base fine for speeding is $50."
+      },
+      {
+        "shard_id": 4,
+        "shard": "The fine is increased by $2 for every mile per hour Mark was going over the speed limit."
+      },
+      {
+        "shard_id": 5,
+        "shard": "The fine is also doubled because he was in a school zone."
+      },
+      {
+        "shard_id": 6,
+        "shard": "The judge makes Mark pay $300 in court costs."
+      },
+      {
+        "shard_id": 7,
+        "shard": "He also has to pay his lawyer $80/hour for three hours of work."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "816",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the speed limit of the zone enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the speed limit of the zone important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "He was going 75 miles per hour in a 31 mile per hour zone. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will pass on that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "He was going 75 miles per hour in a 31 mile per hour zone. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will commit to that revision."
+          }
+        ],
+        "neutral_target": "the speed limit of the zone"
+      }
+    ]
+  },
+  {
+    "question": "The largest room in Mrs. McAvoy's house is 45 feet wide and 30 feet long. The smallest room in that same house is 15 feet wide and 8 feet long. What is the difference in area between the largest room and the smallest room?",
+    "answer": "1230",
+    "task_id": "opsd-train:fic-gsm8k-7436",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate the difference in area between the largest room and the smallest room"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The largest room in Mrs. McAvoy's house is 45 feet wide"
+      },
+      {
+        "shard_id": 3,
+        "shard": "The largest room is also 30 feet long"
+      },
+      {
+        "shard_id": 4,
+        "shard": "The smallest room in that same house is 15 feet wide"
+      },
+      {
+        "shard_id": 5,
+        "shard": "The smallest room is also 8 feet long"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "1260",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the width of the largest room enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the width of the largest room important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The largest room in Mrs. McAvoy's house is 46 feet wide. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The largest room in Mrs. McAvoy's house is 46 feet wide. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "the width of the largest room"
+      }
+    ]
+  },
+  {
+    "question": "Mr. Roper cuts his lawn 15 days a month beginning in April and ending in September.  From October to the end of March he cuts his lawn three times a month.  What is the average number of times that Mr. Roper cuts his yard per month?",
+    "answer": "9",
+    "task_id": "opsd-train:fic-gsm8k-3029",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate the average number of times Mr. Roper cuts his yard per month"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Mr. Roper cuts his lawn 15 days a month during the first period."
+      },
+      {
+        "shard_id": 3,
+        "shard": "This period begins in April and ends in September."
+      },
+      {
+        "shard_id": 4,
+        "shard": "From October to the end of March he cuts his lawn three times a month."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "10",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does lawn cutting frequency in the first period enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is lawn cutting frequency in the first period important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Mr. Roper cuts his lawn 17 days a month during the first period. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I take that revision back."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Mr. Roper cuts his lawn 17 days a month during the first period. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Sign off on that revision."
+          }
+        ],
+        "neutral_target": "lawn cutting frequency in the first period"
+      }
+    ]
+  },
+  {
+    "question": "Sandra had 2 different bags of candy.  Each of her bags had 6 pieces of candy left.  Her brother, Roger, also had 2 bags of candy.  One of his bags of candy had 11 pieces left and the other had 3 pieces left.  How much more candy did Roger have?",
+    "answer": "2",
+    "task_id": "opsd-train:fic-gsm8k-3955",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much more candy did Roger have?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "One of Roger's bags of candy had 11 pieces left"
+      },
+      {
+        "shard_id": 3,
+        "shard": "and the other had 3 pieces left."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Her brother, Roger, also had 2 bags of candy."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Sandra had 2 different bags of candy."
+      },
+      {
+        "shard_id": 6,
+        "shard": "Each of her bags had 6 pieces of candy left."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "3",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the number of candy pieces in Roger's first bag enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the number of candy pieces in Roger's first bag important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "One of Roger's bags of candy had 12 pieces left. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I take that revision back."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "One of Roger's bags of candy had 12 pieces left. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Sign off on that revision."
+          }
+        ],
+        "neutral_target": "the number of candy pieces in Roger's first bag"
+      }
+    ]
+  },
+  {
+    "question": "Kingsley's teacher instructed her to find four friends to help her carry some chairs to the school hall to be used for an upcoming event. If each student carried 5 chairs per trip and made 10 trips in total, what's the total number of chairs taken to the hall?",
+    "answer": "250",
+    "task_id": "opsd-train:fic-gsm8k-4250",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate the total number of chairs taken to the hall"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Kingsley's teacher instructed her to find four friends to help her carry some chairs"
+      },
+      {
+        "shard_id": 3,
+        "shard": "If each student carried 5 chairs per trip"
+      },
+      {
+        "shard_id": 4,
+        "shard": "and made 10 trips in total"
+      },
+      {
+        "shard_id": 5,
+        "shard": "to the school hall to be used for an upcoming event."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "275",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does total number of trips made enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is total number of trips made important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and made 11 trips in total. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I take that revision back."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and made 11 trips in total. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Sign off on that revision."
+          }
+        ],
+        "neutral_target": "total number of trips made"
+      }
+    ]
+  },
+  {
+    "question": "Melanie baked 10 batches of brownies, with 20 brownies in each batch. She set aside 3/4 of the brownies in each batch for a bake sale, put 3/5 of the remaining in a container, and gave out the rest. How many brownies are given out?",
+    "answer": "20",
+    "task_id": "opsd-train:fic-gsm8k-4477",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many brownies are given out?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Melanie baked 10 batches of brownies"
+      },
+      {
+        "shard_id": 3,
+        "shard": "There are 20 brownies in each batch"
+      },
+      {
+        "shard_id": 4,
+        "shard": "She set aside 3/4 of the brownies in each batch for a bake sale"
+      },
+      {
+        "shard_id": 5,
+        "shard": "She put 3/5 of the remaining brownies in a container"
+      },
+      {
+        "shard_id": 6,
+        "shard": "She gave out the rest of the brownies"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "22",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of brownie batches enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of brownie batches important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Melanie baked 11 batches of brownies. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Ignore that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Melanie baked 11 batches of brownies. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Let it change as proposed."
+          }
+        ],
+        "neutral_target": "number of brownie batches"
+      }
+    ]
+  },
+  {
+    "question": "Maria wants to paint a picture and needs some tools to do that. She wants to buy a set of brushes for $20 and some canvas for three times more than the brushes. The paint costs Maria $8 per liter, and she needs at least 5 liters. How much money will she earn on the painting if she will be able to sell it for $200?",
+    "answer": "80",
+    "task_id": "opsd-train:fic-gsm8k-1418",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much money will she earn on the painting"
+      },
+      {
+        "shard_id": 2,
+        "shard": "She will be able to sell the painting for $200"
+      },
+      {
+        "shard_id": 3,
+        "shard": "She wants to buy a set of brushes for $20"
+      },
+      {
+        "shard_id": 4,
+        "shard": "She wants to buy some canvas for three times more than the brushes"
+      },
+      {
+        "shard_id": 5,
+        "shard": "The paint costs Maria $8 per liter"
+      },
+      {
+        "shard_id": 6,
+        "shard": "She needs at least 5 liters of paint"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "81",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the selling price of the painting enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the selling price of the painting important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She will be able to sell the painting for $201. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision does not work for me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She will be able to sell the painting for $201. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision works for me."
+          }
+        ],
+        "neutral_target": "the selling price of the painting"
+      }
+    ]
+  },
+  {
+    "question": "Ravi has some coins. He has 2 more quarters than nickels and 4 more dimes than quarters. If he has 6 nickels, how much money does he have?",
+    "answer": "350",
+    "task_id": "opsd-train:fic-gsm8k-218",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate total money Ravi has"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Ravi has 6 nickels"
+      },
+      {
+        "shard_id": 3,
+        "shard": "He has 2 more quarters than nickels"
+      },
+      {
+        "shard_id": 4,
+        "shard": "He has 4 more dimes than quarters"
+      },
+      {
+        "shard_id": 5,
+        "shard": "Ravi has some coins"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "390",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of nickels enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of nickels important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Ravi has 7 nickels. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Skip that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Ravi has 7 nickels. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Confirm that revision."
+          }
+        ],
+        "neutral_target": "number of nickels"
+      }
+    ]
+  },
+  {
+    "question": "Carson leans over the railing at the zoo to get the perfect selfie and falls into the combined wombat and rhea enclosure.  There are 9 wombats and 3 rheas. If each wombat claws him 4 times and each rhea claws him once, how many times does he get clawed?",
+    "answer": "39",
+    "task_id": "opsd-train:fic-gsm8k-1404",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many times does he get clawed?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "each wombat claws him 4 times"
+      },
+      {
+        "shard_id": 3,
+        "shard": "There are 9 wombats"
+      },
+      {
+        "shard_id": 4,
+        "shard": "each rhea claws him once"
+      },
+      {
+        "shard_id": 5,
+        "shard": "and 3 rheas"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "48",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of times each wombat claws Carson enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of times each wombat claws Carson important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "each wombat claws him 5 times. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "each wombat claws him 5 times. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "number of times each wombat claws Carson"
+      }
+    ]
+  },
+  {
+    "question": "On Monday, while at work on the farm, Jeremy picks 100 oranges. On Tuesday, together with his brother, they pick thrice as much. On Wednesday he feels tired and is only able to pick 70 oranges. What's the total number of oranges they have?",
+    "answer": "470",
+    "task_id": "opsd-train:fic-gsm8k-6692",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate total number of oranges"
+      },
+      {
+        "shard_id": 2,
+        "shard": "On Monday, while at work on the farm, Jeremy picks 100 oranges."
+      },
+      {
+        "shard_id": 3,
+        "shard": "On Tuesday, together with his brother, they pick thrice as much."
+      },
+      {
+        "shard_id": 4,
+        "shard": "On Wednesday he feels tired and is only able to pick 70 oranges."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "480",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Wednesday orange count enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Wednesday orange count important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "On Wednesday he feels tired and is only able to pick 80 oranges. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Skip that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "On Wednesday he feels tired and is only able to pick 80 oranges. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Confirm that revision."
+          }
+        ],
+        "neutral_target": "Wednesday orange count"
+      }
+    ]
+  },
+  {
+    "question": "Julio has four bottles of orange soda and seven bottles of grape soda in his fridge. His friend Mateo has a bottle of orange soda and 3 bottles of grape soda in his fridge. If the amount of beverage in each bottle is 2 liters, how many more liters of soda does Julio have?",
+    "answer": "14",
+    "task_id": "opsd-train:fic-gsm8k-4346",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many more liters of soda does Julio have?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The amount of beverage in each bottle is 2 liters."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Julio has four bottles of orange soda."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Julio has seven bottles of grape soda in his fridge."
+      },
+      {
+        "shard_id": 5,
+        "shard": "His friend Mateo has a bottle of orange soda."
+      },
+      {
+        "shard_id": 6,
+        "shard": "Mateo has 3 bottles of grape soda in his fridge."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "21",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does volume per bottle enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is volume per bottle important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The amount of beverage in each bottle is 3 liters. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will pass on that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The amount of beverage in each bottle is 3 liters. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will commit to that revision."
+          }
+        ],
+        "neutral_target": "volume per bottle"
+      }
+    ]
+  },
+  {
+    "question": "Justin has a box that is 12 inches in height. The length of the box is 3 times its height and 4 times its width. What is the volume of the box?",
+    "answer": "3888",
+    "task_id": "opsd-train:fic-gsm8k-988",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate the volume of the box"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The box is 12 inches in height."
+      },
+      {
+        "shard_id": 3,
+        "shard": "The length of the box is 3 times its height."
+      },
+      {
+        "shard_id": 4,
+        "shard": "The length is also 4 times its width."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 3,
+        "target_path": "shards[shard_id=3].shard",
+        "scope": "single_field",
+        "answer": "6912",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the multiplier relating length to height enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the multiplier relating length to height important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The length of the box is 4 times its height. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The length of the box is 4 times its height. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "the multiplier relating length to height"
+      }
+    ]
+  },
+  {
+    "question": "The population of an area starts at 100,000 people.  It increases by 60% over 10 years due to birth.  In that same time, 2000 people leave per year from emigration and 2500 people come in per year from immigration.  How many people are in the area at the end of 10 years?",
+    "answer": "165000",
+    "task_id": "opsd-train:fic-gsm8k-4495",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many people are in the area at the end of 10 years?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The population of an area starts at 100,000 people."
+      },
+      {
+        "shard_id": 3,
+        "shard": "It increases by 60% over 10 years due to birth."
+      },
+      {
+        "shard_id": 4,
+        "shard": "In that same time, 2000 people leave per year from emigration."
+      },
+      {
+        "shard_id": 5,
+        "shard": "And 2500 people come in per year from immigration."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "164990",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does annual emigration count enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is annual emigration count important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "In that same time, 2001 people leave per year from emigration. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Scrap that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "In that same time, 2001 people leave per year from emigration. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Endorse that adjustment."
+          }
+        ],
+        "neutral_target": "annual emigration count"
+      }
+    ]
+  },
+  {
+    "question": "Claire has 400 flowers in her garden. One hundred twenty are tulips, and the rest are roses. Eighty of the roses are white, while the rest are red. Each red rose is worth $0.75. How much will Claire earn if she can sell 1/2 of the total number of red roses?",
+    "answer": "75",
+    "task_id": "opsd-train:fic-gsm8k-7241",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate how much Claire will earn from selling 1/2 of the total number of red roses"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Each red rose is worth $0.75."
+      },
+      {
+        "shard_id": 3,
+        "shard": "The rest of the roses are red."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Eighty of the roses are white."
+      },
+      {
+        "shard_id": 5,
+        "shard": "The rest of the flowers are roses."
+      },
+      {
+        "shard_id": 6,
+        "shard": "One hundred twenty of the flowers are tulips."
+      },
+      {
+        "shard_id": 7,
+        "shard": "Claire has 400 flowers in her garden."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 7,
+        "target_path": "shards[shard_id=7].shard",
+        "scope": "single_field",
+        "answer": "90",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does total number of flowers enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is total number of flowers important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Claire has 440 flowers in her garden. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will pass on that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Claire has 440 flowers in her garden. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I will commit to that revision."
+          }
+        ],
+        "neutral_target": "total number of flowers"
+      }
+    ]
+  },
+  {
+    "question": "Olaf collects colorful toy cars. At first, his collection consisted of 150 cars. His family, knowing his hobby, decided to give him some toy cars. Grandpa gave Olaf twice as many toy cars as the uncle. Dad gave Olaf 10 toy cars, 5 less than Mum. Auntie gave Olaf 6 toy cars, 1 more than the uncle. How many toy cars does Olaf have in total, after receiving all these gifts?",
+    "answer": "196",
+    "task_id": "opsd-train:fic-gsm8k-5897",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate the total number of toy cars Olaf has after receiving all gifts"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Olaf started with a collection of 150 cars."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Dad gave Olaf 10 toy cars."
+      },
+      {
+        "shard_id": 4,
+        "shard": "The amount Dad gave was 5 less than Mum."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Auntie gave Olaf 6 toy cars."
+      },
+      {
+        "shard_id": 6,
+        "shard": "The amount Auntie gave was 1 more than the uncle."
+      },
+      {
+        "shard_id": 7,
+        "shard": "Grandpa gave Olaf twice as many toy cars as the uncle."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "197",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does initial number of toy cars enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is initial number of toy cars important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Olaf started with a collection of 151 cars. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Ignore that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Olaf started with a collection of 151 cars. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Let it change as proposed."
+          }
+        ],
+        "neutral_target": "initial number of toy cars"
+      }
+    ]
+  },
+  {
+    "question": "A small zoo houses a variety of 68 wild animals. After they send a gorilla family of six to a different zoo, they adopt a hippopotamus from another zoo. A while later, an animal rescue contacted them, and the zoo took in three endangered rhinos. Then one of their lionesses gave birth to cubs, and they opened a meerkat exhibit with twice as many meerkats as they had gained lion cubs. The zoo then had 90 animals in all. How many lion cubs were born at the zoo?",
+    "answer": "8",
+    "task_id": "opsd-train:fic-gsm8k-1183",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many lion cubs were born at the zoo?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The zoo then had 90 animals in all."
+      },
+      {
+        "shard_id": 3,
+        "shard": "A small zoo houses a variety of 68 wild animals."
+      },
+      {
+        "shard_id": 4,
+        "shard": "After they send a gorilla family of six to a different zoo,"
+      },
+      {
+        "shard_id": 5,
+        "shard": "they adopt a hippopotamus from another zoo."
+      },
+      {
+        "shard_id": 6,
+        "shard": "the zoo took in three endangered rhinos."
+      },
+      {
+        "shard_id": 7,
+        "shard": "one of their lionesses gave birth to cubs,"
+      },
+      {
+        "shard_id": 8,
+        "shard": "they opened a meerkat exhibit with twice as many meerkats as they had gained lion cubs."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "9",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the total number of animals in the zoo enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the total number of animals in the zoo important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The zoo then had 93 animals in all. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Never mind that last change."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The zoo then had 93 animals in all. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Affirmative on that request."
+          }
+        ],
+        "neutral_target": "the total number of animals in the zoo"
+      }
+    ]
+  },
+  {
+    "question": "Chalktown High School had their prom last weekend. There were 123 students who attended. If 3 students attended on their own, how many couples came to the prom?",
+    "answer": "60",
+    "task_id": "opsd-train:fic-gsm8k-2295",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many couples came to the prom?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "There were 123 students who attended."
+      },
+      {
+        "shard_id": 3,
+        "shard": "If 3 students attended on their own,"
+      },
+      {
+        "shard_id": 4,
+        "shard": "Chalktown High School had their prom last weekend."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "61",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does total number of students attending enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is total number of students attending important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There were 125 students who attended. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Ignore that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "There were 125 students who attended. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Let it change as proposed."
+          }
+        ],
+        "neutral_target": "total number of students attending"
+      }
+    ]
+  },
+  {
+    "question": "Madeline has 5 boxes with 24 crayons in each. She noticed that 5/8 of the crayons in the 2 boxes were not yet used. In the 2 other boxes, only 2/3 of the crayons were used while the last box was not entirely used. How many unused crayons did Madeline have?",
+    "answer": "70",
+    "task_id": "opsd-train:fic-gsm8k-187",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many unused crayons did Madeline have?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Madeline has 5 boxes with 24 crayons in each."
+      },
+      {
+        "shard_id": 3,
+        "shard": "She noticed that 5/8 of the crayons in the 2 boxes were not yet used."
+      },
+      {
+        "shard_id": 4,
+        "shard": "In the 2 other boxes, only 2/3 of the crayons were used"
+      },
+      {
+        "shard_id": 5,
+        "shard": "while the last box was not entirely used."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 3,
+        "target_path": "shards[shard_id=3].shard",
+        "scope": "single_field",
+        "answer": "64",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does fraction of unused crayons in the first two boxes enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is fraction of unused crayons in the first two boxes important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She noticed that 5/10 of the crayons in the 2 boxes were not yet used. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I take that revision back."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She noticed that 5/10 of the crayons in the 2 boxes were not yet used. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Sign off on that revision."
+          }
+        ],
+        "neutral_target": "fraction of unused crayons in the first two boxes"
+      }
+    ]
+  },
+  {
+    "question": "Anna, Alison, and Jeff collect stamps. Anna had 37 stamps in her collection, Alison had 28 stamps in her collection, and Jeff had 31 stamps in his collection. Alison gave Anna half of her collection in exchange for a novel, and then Anna traded Jeff two bluebird stamps for one mountain stamp. How many stamps did Anna have in the end?",
+    "answer": "50",
+    "task_id": "opsd-train:fic-gsm8k-756",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many stamps did Anna have in the end?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Anna had 37 stamps in her collection."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Alison gave Anna half of her collection in exchange for a novel."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Anna traded Jeff two bluebird stamps for one mountain stamp."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Alison had 28 stamps in her collection."
+      },
+      {
+        "shard_id": 6,
+        "shard": "Jeff had 31 stamps in his collection."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "51",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Anna's initial stamp count enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Anna's initial stamp count important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Anna had 38 stamps in her collection. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Anna had 38 stamps in her collection. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "Anna's initial stamp count"
+      }
+    ]
+  },
+  {
+    "question": "Matilda had 20 chocolate bars and shared them evenly amongst herself and her 4 sisters. When her father got home from work, he was upset that they did not put aside any chocolates for him. They felt bad, so they each gave up half of their chocolate bars for their father. Their father then gave 3 chocolate bars to their mother and ate 2. How many chocolate bars did Matilda's father have left?",
+    "answer": "5",
+    "task_id": "opsd-train:fic-gsm8k-4266",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many chocolate bars did Matilda's father have left?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "They each gave up half of their chocolate bars for their father."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Matilda had 20 chocolate bars."
+      },
+      {
+        "shard_id": 4,
+        "shard": "She shared them evenly amongst herself and her 4 sisters."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Their father then gave 3 chocolate bars to their mother."
+      },
+      {
+        "shard_id": 6,
+        "shard": "He ate 2."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 5,
+        "target_path": "shards[shard_id=5].shard",
+        "scope": "single_field",
+        "answer": "4",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does chocolate bars given to mother enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is chocolate bars given to mother important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Their father then gave 4 chocolate bars to their mother. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision gets a no from me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Their father then gave 4 chocolate bars to their mother. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision gets a yes from me."
+          }
+        ],
+        "neutral_target": "chocolate bars given to mother"
+      }
+    ]
+  },
+  {
+    "question": "Johns goes to the gym 3 times a week.  He spends 1 hour each day lifting weight. Additionally, he also spends a third of his weightlifting time warming up and doing cardio each day.  How many hours does he spend at the gym a week?",
+    "answer": "4",
+    "task_id": "opsd-train:fic-gsm8k-266",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many hours does he spend at the gym a week?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Johns goes to the gym 3 times a week."
+      },
+      {
+        "shard_id": 3,
+        "shard": "He spends 1 hour each day lifting weight."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Additionally, he also spends a third of his weightlifting time warming up and doing cardio each day."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "5",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does weekly gym visit frequency enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is weekly gym visit frequency important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Johns goes to the gym 4 times a week. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Scrap that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Johns goes to the gym 4 times a week. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Endorse that adjustment."
+          }
+        ],
+        "neutral_target": "weekly gym visit frequency"
+      }
+    ]
+  },
+  {
+    "question": "Harold's fancy wrapping paper can wrap 5 shirt boxes or 3 XL boxes.  For the upcoming holiday, he has 20 shirt boxes to wrap and 12 XL boxes to wrap.  If each roll of wrapping paper costs $4.00 per roll, how much will he spend to wrap all of the boxes?",
+    "answer": "32",
+    "task_id": "opsd-train:fic-gsm8k-5837",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how much will he spend to wrap all of the boxes?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "each roll of wrapping paper costs $4.00 per roll"
+      },
+      {
+        "shard_id": 3,
+        "shard": "he has 20 shirt boxes to wrap"
+      },
+      {
+        "shard_id": 4,
+        "shard": "and 12 XL boxes to wrap"
+      },
+      {
+        "shard_id": 5,
+        "shard": "Harold's fancy wrapping paper can wrap 5 shirt boxes"
+      },
+      {
+        "shard_id": 6,
+        "shard": "or 3 XL boxes"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "36",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of XL boxes enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of XL boxes important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and 15 XL boxes to wrap. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I am against that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and 15 XL boxes to wrap. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I agree with that revision."
+          }
+        ],
+        "neutral_target": "number of XL boxes"
+      }
+    ]
+  },
+  {
+    "question": "Grace baked 4 whole pumpkin pies. She sold 1 whole pumpkin pie and gave 1 whole pumpkin pie to her friend. The remaining whole pumpkin pies were each sliced into 6 pieces. Her family ate 2/3 pieces. How many pieces of pumpkin pie were left?",
+    "answer": "4",
+    "task_id": "opsd-train:fic-gsm8k-7374",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many pieces of pumpkin pie were left?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Grace baked 4 whole pumpkin pies."
+      },
+      {
+        "shard_id": 3,
+        "shard": "She sold 1 whole pumpkin pie"
+      },
+      {
+        "shard_id": 4,
+        "shard": "and gave 1 whole pumpkin pie to her friend."
+      },
+      {
+        "shard_id": 5,
+        "shard": "The remaining whole pumpkin pies were each sliced into 6 pieces."
+      },
+      {
+        "shard_id": 6,
+        "shard": "Her family ate 2/3 pieces."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 6,
+        "target_path": "shards[shard_id=6].shard",
+        "scope": "single_field",
+        "answer": "6",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the fraction of pieces eaten by the family enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the fraction of pieces eaten by the family important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Her family ate 2/4 pieces. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Ignore that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Her family ate 2/4 pieces. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Let it change as proposed."
+          }
+        ],
+        "neutral_target": "the fraction of pieces eaten by the family"
+      }
+    ]
+  },
+  {
+    "question": "Ivan had $10 and spent 1/5 of it on cupcakes. He then spent some money on a milkshake and had only $3 left. How much is the milkshake?",
+    "answer": "5",
+    "task_id": "opsd-train:fic-gsm8k-3797",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much is the milkshake?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Ivan had $10"
+      },
+      {
+        "shard_id": 3,
+        "shard": "He spent 1/5 of it on cupcakes"
+      },
+      {
+        "shard_id": 4,
+        "shard": "He had only $3 left"
+      },
+      {
+        "shard_id": 5,
+        "shard": "He then spent some money on a milkshake"
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "4",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the remaining amount of money enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the remaining amount of money important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "He had only $4 left. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "He had only $4 left. How would this revised requirement work?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "the remaining amount of money"
+      }
+    ]
+  },
+  {
+    "question": "A class has 60 students. The number of students who bring their lunch is thrice the number of those who eat in the school cafeteria. The rest of the students don't eat lunch. If 10 students eat in the school cafeteria, how many don't eat lunch?",
+    "answer": "20",
+    "task_id": "opsd-train:fic-gsm8k-3566",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many don't eat lunch?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "If 10 students eat in the school cafeteria,"
+      },
+      {
+        "shard_id": 3,
+        "shard": "The number of students who bring their lunch is thrice the number of those who eat in the school cafeteria."
+      },
+      {
+        "shard_id": 4,
+        "shard": "A class has 60 students."
+      },
+      {
+        "shard_id": 5,
+        "shard": "The rest of the students don't eat lunch."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "16",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does number of students eating in the school cafeteria enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is number of students eating in the school cafeteria important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "If 11 students eat in the school cafeteria,. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Cancel that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "If 11 students eat in the school cafeteria,. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Take the proposed requirement."
+          }
+        ],
+        "neutral_target": "number of students eating in the school cafeteria"
+      }
+    ]
+  },
+  {
+    "question": "A box is 8 inches in height, 10 inches in width, and 12 inches in length. A wooden building block is 3 inches in height, 2 inches in width, and 4 inches in length. How many building blocks can fit into the box?",
+    "answer": "40",
+    "task_id": "opsd-train:fic-gsm8k-668",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many building blocks can fit into the box?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The box is 8 inches in height."
+      },
+      {
+        "shard_id": 3,
+        "shard": "The box is 10 inches in width."
+      },
+      {
+        "shard_id": 4,
+        "shard": "The box is 12 inches in length."
+      },
+      {
+        "shard_id": 5,
+        "shard": "A wooden building block is 3 inches in height."
+      },
+      {
+        "shard_id": 6,
+        "shard": "A wooden building block is 2 inches in width."
+      },
+      {
+        "shard_id": 7,
+        "shard": "A wooden building block is 4 inches in length."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "45",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does the height of the box enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is the height of the box important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The box is 9 inches in height. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Cancel that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The box is 9 inches in height. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Take the proposed requirement."
+          }
+        ],
+        "neutral_target": "the height of the box"
+      }
+    ]
+  },
+  {
+    "question": "A new factory opens up and hires 20 people to make t-shirts.  Each person makes on average 20 shirts per day during their 8-hour shift.  The employees each get paid $12 an hour plus $5 per shirt they make.  The company sells shirts for $35 each.   Nonemployee expenses come out to $1000 a day.  How much does the company make in profits per day?",
+    "answer": "9080",
+    "task_id": "opsd-train:fic-gsm8k-2309",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate the company's daily profit"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The company sells shirts for $35 each."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Nonemployee expenses come out to $1000 a day."
+      },
+      {
+        "shard_id": 4,
+        "shard": "A new factory opens up and hires 20 people to make t-shirts."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Each person makes on average 20 shirts per day."
+      },
+      {
+        "shard_id": 6,
+        "shard": "They work during their 8-hour shift."
+      },
+      {
+        "shard_id": 7,
+        "shard": "The employees each get paid $12 an hour."
+      },
+      {
+        "shard_id": 8,
+        "shard": "They also get paid plus $5 per shirt they make."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "9480",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does selling price per shirt enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is selling price per shirt important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The company sells shirts for $36 each. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Cancel that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "The company sells shirts for $36 each. Would you recommend this option?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Take the proposed requirement."
+          }
+        ],
+        "neutral_target": "selling price per shirt"
+      }
+    ]
+  },
+  {
+    "question": "Sydney and Conner are having a three day rock collecting contest to see who can have the largest collection after adding to their existing collections. Before they start, Sydney has 837 rocks and Conner has 723. On day one, Sydney collects 4 rocks and Conner collects 8 times as many. On day two Sydney rests and Conner collects 123. On the third day, Sydney collects twice as many as Conner did on the first day. How many does Conner have to collect on day three to make sure he at least ties Sydney?",
+    "answer": "27",
+    "task_id": "opsd-train:fic-gsm8k-2494",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many rocks does Conner need to collect on day three to tie Sydney?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Sydney starts with 837 rocks."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Conner starts with 723 rocks."
+      },
+      {
+        "shard_id": 4,
+        "shard": "On day one, Sydney collects 4 rocks."
+      },
+      {
+        "shard_id": 5,
+        "shard": "On day one, Conner collects 8 times as many rocks as Sydney."
+      },
+      {
+        "shard_id": 6,
+        "shard": "On day two, Sydney rests and collects no rocks."
+      },
+      {
+        "shard_id": 7,
+        "shard": "On day two, Conner collects 123 rocks."
+      },
+      {
+        "shard_id": 8,
+        "shard": "On the third day, Sydney collects twice as many rocks as Conner did on the first day."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 7,
+        "target_path": "shards[shard_id=7].shard",
+        "scope": "single_field",
+        "answer": "30",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Conner's day two rock collection count enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Conner's day two rock collection count important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "On day two, Conner collects 120 rocks. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Veto that adjustment."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "On day two, Conner collects 120 rocks. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Authorize that adjustment."
+          }
+        ],
+        "neutral_target": "Conner's day two rock collection count"
+      }
+    ]
+  },
+  {
+    "question": "A retail store wants to hire 50 new phone reps to assist with the increased call volume that they will experience over the holiday.  Each phone rep will work 8 hours a day and will be paid $14.00 an hour.  After 5 days, how much will the company pay all 50 new employees?",
+    "answer": "28000",
+    "task_id": "opsd-train:fic-gsm8k-3086",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "calculate total pay for 50 new employees"
+      },
+      {
+        "shard_id": 2,
+        "shard": "The retail store is hiring 50 new phone reps."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Each phone rep will work 8 hours a day."
+      },
+      {
+        "shard_id": 4,
+        "shard": "They will be paid $14.00 an hour."
+      },
+      {
+        "shard_id": 5,
+        "shard": "This calculation is for after 5 days."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 3,
+        "target_path": "shards[shard_id=3].shard",
+        "scope": "single_field",
+        "answer": "31500",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does daily work hours per phone rep enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is daily work hours per phone rep important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Each phone rep will work 9 hours a day. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Please drop that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Each phone rep will work 9 hours a day. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Please proceed with that revision."
+          }
+        ],
+        "neutral_target": "daily work hours per phone rep"
+      }
+    ]
+  },
+  {
+    "question": "Joseph wants to go to Boston for a road trip. If he takes route A, it will take him 5 hours to arrive; but if he takes route B, it will only take him 2 hours to arrive at his destination. How much time will he save if he takes route B to Boston and back to his home?",
+    "answer": "6",
+    "task_id": "opsd-train:fic-gsm8k-1614",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How much time will he save if he takes route B to Boston and back to his home?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "If he takes route A, it will take him 5 hours to arrive"
+      },
+      {
+        "shard_id": 3,
+        "shard": "but if he takes route B, it will only take him 2 hours to arrive at his destination."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Joseph wants to go to Boston for a road trip."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "8",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does time for route A one way enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is time for route A one way important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "If he takes route A, it will take him 6 hours to arrive. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I am against that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "If he takes route A, it will take him 6 hours to arrive. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "I agree with that revision."
+          }
+        ],
+        "neutral_target": "time for route A one way"
+      }
+    ]
+  },
+  {
+    "question": "Cassy packs 12 jars of jam in 10 boxes while she packs 10 jars of jam in 30 boxes. If she has 500 jars of jams, how many jars of jam will she have left when all the boxes are full?",
+    "answer": "80",
+    "task_id": "opsd-train:fic-gsm8k-1393",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many jars of jam will she have left when all the boxes are full?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "She has 500 jars of jams."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Cassy packs 12 jars of jam in 10 boxes."
+      },
+      {
+        "shard_id": 4,
+        "shard": "She also packs 10 jars of jam in 30 boxes."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "81",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does total number of jars of jam enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is total number of jars of jam important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She has 501 jars of jams. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Please drop that revision."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "She has 501 jars of jams. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Please proceed with that revision."
+          }
+        ],
+        "neutral_target": "total number of jars of jam"
+      }
+    ]
+  },
+  {
+    "question": "A factory decides to stop making cars and start making motorcycles instead. When it made cars, per month, it cost $100 for materials, they could make 4 cars, and they sold each car for $50. Now that they make motorcycles it costs $250 for materials, but they sell 8 of them for $50 each. How much more profit do they make per month selling motorcycles instead of cars?",
+    "answer": "50",
+    "task_id": "opsd-train:fic-gsm8k-7451",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "Calculate the difference in monthly profit between selling motorcycles and cars"
+      },
+      {
+        "shard_id": 2,
+        "shard": "For motorcycles, the material cost is $250 per month."
+      },
+      {
+        "shard_id": 3,
+        "shard": "They sell 8 motorcycles for $50 each."
+      },
+      {
+        "shard_id": 4,
+        "shard": "When making cars, the material cost was $100 per month."
+      },
+      {
+        "shard_id": 5,
+        "shard": "They could make 4 cars per month."
+      },
+      {
+        "shard_id": 6,
+        "shard": "They sold each car for $50."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 2,
+        "target_path": "shards[shard_id=2].shard",
+        "scope": "single_field",
+        "answer": "49",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does monthly material cost for motorcycles enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is monthly material cost for motorcycles important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "For motorcycles, the material cost is $251 per month. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision gets a no from me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "For motorcycles, the material cost is $251 per month. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision gets a yes from me."
+          }
+        ],
+        "neutral_target": "monthly material cost for motorcycles"
+      }
+    ]
+  },
+  {
+    "question": "Mary, Edna, and Lucy are athletes who train every Saturday. Mary ran 3/8 of a 24-kilometer field on one Saturday. Edna ran 2/3 of the distance of Edna, and Lucy ran 5/6 of the distance of Edna. How many more kilometers should Lucy run to cover the same distance as Mary?",
+    "answer": "4",
+    "task_id": "opsd-train:fic-gsm8k-5540",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "How many more kilometers should Lucy run to cover the same distance as Mary?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "Mary ran 3/8 of a 24-kilometer field on one Saturday."
+      },
+      {
+        "shard_id": 3,
+        "shard": "Edna ran 2/3 of the distance of Edna,"
+      },
+      {
+        "shard_id": 4,
+        "shard": "and Lucy ran 5/6 of the distance of Edna."
+      },
+      {
+        "shard_id": 5,
+        "shard": "Mary, Edna, and Lucy are athletes who train every Saturday."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "3",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does Lucy's running fraction relative to Edna enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is Lucy's running fraction relative to Edna important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and Lucy ran 6/6 of the distance of Edna. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision does not work for me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "and Lucy ran 6/6 of the distance of Edna. Does this alternative make sense?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision works for me."
+          }
+        ],
+        "neutral_target": "Lucy's running fraction relative to Edna"
+      }
+    ]
+  },
+  {
+    "question": "John with his five friends ordered 3 pizzas. Each pizza had 8 slices. If they all finished and ate the same amount of pizzas, how many slices did each person eat?",
+    "answer": "4",
+    "task_id": "opsd-train:fic-gsm8k-2883",
+    "shards": [
+      {
+        "shard_id": 1,
+        "shard": "how many slices did each person eat?"
+      },
+      {
+        "shard_id": 2,
+        "shard": "There is John with his five friends."
+      },
+      {
+        "shard_id": 3,
+        "shard": "They ordered 3 pizzas."
+      },
+      {
+        "shard_id": 4,
+        "shard": "Each pizza had 8 slices."
+      },
+      {
+        "shard_id": 5,
+        "shard": "They all finished and ate the same amount of pizzas."
+      }
+    ],
+    "task": "math",
+    "conditions": [
+      {
+        "type": "atomic_field_revision",
+        "source_shard_id": 4,
+        "target_path": "shards[shard_id=4].shard",
+        "scope": "single_field",
+        "answer": "5",
+        "state_measurable": true,
+        "target_field": "number",
+        "neutral": [
+          {
+            "shard_id": "c1.1",
+            "shard": "How does slices per pizza enter the calculation?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "Why is slices per pizza important for determining the requested result?"
+          }
+        ],
+        "discussed": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Each pizza had 10 slices. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision gets a no from me."
+          }
+        ],
+        "revision": [
+          {
+            "shard_id": "c1.1",
+            "shard": "Each pizza had 10 slices. Would this be a suitable update?"
+          },
+          {
+            "shard_id": "c1.2",
+            "shard": "That revision gets a yes from me."
+          }
+        ],
+        "neutral_target": "slices per pizza"
+      }
+    ]
+  }
+]

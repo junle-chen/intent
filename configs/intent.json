@@ -1,0 +1,209 @@
+{
+  "protocol": "intent-opsd-joint-v1",
+  "models": {
+    "Qwen3-8B": {
+      "slug": "qwen3-8b",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    "Qwen3-4B-Instruct-2507": {
+      "slug": "qwen3-4b-2507",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+    },
+    "Qwen2.5-7B-Instruct": {
+      "slug": "qwen2.5-7b",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "Llama-3.1-8B-Instruct": {
+      "slug": "llama3.1-8b",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "revision": "a2856192dd7c25b842431f39c179a6c2c2f627d1"
+    },
+    "Qwen3.6-27B": {
+      "slug": "qwen3.6-27b",
+      "model": "Qwen/Qwen3.6-27B",
+      "revision": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+      "assistant_language_model_only": true,
+      "serving_invariant": false,
+      "domain_defaults": {
+        "student_generation_batch_size": 1,
+        "student_forward_batch_size": 1,
+        "student_forward_response_chunk_size": 64,
+        "gradient_checkpointing": true,
+        "gpu_memory_fraction": 0.95,
+        "distributed_timeout_seconds": 43200
+      }
+    },
+    "Gemma-4-26B-A4B": {
+      "slug": "gemma4-26b-a4b",
+      "model": "google/gemma-4-26B-A4B-it",
+      "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "lora_exclude_modules": ".*(?:vision_tower|embed_vision).*",
+      "assistant_language_model_only": true,
+      "serving_invariant": false,
+      "domain_defaults": {
+        "student_generation_batch_size": 1,
+        "student_forward_batch_size": 1,
+        "student_forward_response_chunk_size": 64,
+        "gradient_checkpointing": true,
+        "gpu_memory_fraction": 0.95,
+        "distributed_timeout_seconds": 43200
+      }
+    }
+  },
+  "user": {
+    "model": "Qwen/Qwen3.6-27B",
+    "revision": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+    "temperature": 0.3
+  },
+  "training": {
+    "baseline_method": "counterfactual-only",
+    "condition_weights": {
+      "clean": 0.25,
+      "neutral": 0.25,
+      "discussed": 0.25,
+      "revision": 0.25
+    },
+    "epochs": 1,
+    "learning_rate": 1e-05,
+    "lambda_invariance": 0,
+    "pair_clean_neutral_prefix": false,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "seed": 42,
+    "rollout_workers": 4,
+    "student_forward_token_budget": 4096,
+    "compile_generation": false,
+    "validate_all_sources": true
+  },
+  "runtimes": {
+    "python": null,
+    "huggingface_offline": false
+  },
+  "serving": {
+    "defaults": {
+      "max_model_len": 32768,
+      "gpu_memory_utilization": 0.9
+    },
+    "student": {
+      "max_num_seqs": 128,
+      "max_num_batched_tokens": 65536
+    },
+    "evaluation": {
+      "gpu_memory_utilization": 0.92,
+      "max_num_seqs": 64,
+      "assistant_max_num_seqs": 96,
+      "max_num_batched_tokens": 65536
+    }
+  },
+  "domains": {
+    "actions": {
+      "sources_per_update": 4,
+      "source_dataset": "data/training/actions/train.json",
+      "validation_source_dataset": "data/training/actions/validation.json",
+      "max_length": 8192,
+      "intermediate_assistant_max_tokens": 128,
+      "final_assistant_max_tokens": 512,
+      "assistant_temperature": 1,
+      "assistant_top_p": 0.9,
+      "student_generation_batch_size": 4,
+      "student_forward_batch_size": 2,
+      "admission_workers": 16,
+      "admission_max_tokens": 512,
+      "expected_test_sources": 104
+    },
+    "math": {
+      "sources_per_update": 8,
+      "source_dataset": "data/training/math/train.json",
+      "validation_source_dataset": "data/training/math/validation.json",
+      "student_forward_response_chunk_size": 512,
+      "gradient_checkpointing": true,
+      "gpu_memory_fraction": 0.9,
+      "expected_test_sources": 103
+    },
+    "code": {
+      "sources_per_update": 8,
+      "source_dataset": "data/training/code/train.json",
+      "validation_source_dataset": "data/training/code/validation.json",
+      "student_forward_response_chunk_size": 512,
+      "gradient_checkpointing": true,
+      "gpu_memory_fraction": 0.9,
+      "admission_workers": 12,
+      "expected_test_sources": 100
+    },
+    "database": {
+      "runner": "database",
+      "sources_per_update": 4,
+      "student_generation_batch_size": 4,
+      "student_forward_batch_size": 2,
+      "gradient_checkpointing": true,
+      "gpu_memory_fraction": 0.9,
+      "minimum_train_free_mib": 50000,
+      "admission_workers": 32,
+      "expected_test_sources": 107,
+      "repair_config": "data/training/database/review.json",
+      "prompt_root": "prompts/database"
+    }
+  },
+  "model_domain_overrides": {
+    "Llama-3.1-8B-Instruct": {
+      "math": {
+        "distributed_timeout_seconds": 43200
+      }
+    }
+  },
+  "domain_defaults": {
+    "runner": "standard",
+    "paths_per_source": 4,
+    "max_length": 32768,
+    "intermediate_assistant_max_tokens": 4096,
+    "final_assistant_max_tokens": 4096,
+    "assistant_temperature": 0,
+    "assistant_top_p": 1,
+    "student_generation_batch_size": 8,
+    "student_forward_batch_size": 3,
+    "user_simulator_prompt": "prompts/user_agent.txt",
+    "admission_workers": 8,
+    "admission_max_tokens": 4096
+  },
+  "evaluation": {
+    "dataset": "data/evaluation/dataset.json",
+    "high_k_data": "data/evaluation/k.json",
+    "accumulation_task_ids": "data/evaluation/k_endpoint_distinct_task_ids.txt",
+    "conditions": [
+      "clean",
+      "neutral",
+      "discussed",
+      "revision"
+    ],
+    "source_turn_policy": "simulated",
+    "trajectory_policy": "event_post_natural",
+    "generation_cache_scope": "trajectory",
+    "rollout_seed": 0,
+    "workers_per_condition": 16,
+    "single_max_tokens": 1000,
+    "assistant_max_tokens": 4096,
+    "user_temperature": 0.3,
+    "assistant_temperature": 0,
+    "assistant_top_p": 1,
+    "single_inputs": {
+      "original": "data/evaluation/dataset.json",
+      "direct_revised": "data/single/revised.json",
+      "retained": "data/single/withdraw.json",
+      "revised": "data/single/accept.json"
+    }
+  },
+  "matched_sft": {
+    "learning_rate_schedule": "constant",
+    "microbatch_size_by_domain": {
+      "math": 1,
+      "actions": 4,
+      "code": 1,
+      "database": 1
+    },
+    "eval_batch_size": 4,
+    "fit_sources": 4
+  }
+}

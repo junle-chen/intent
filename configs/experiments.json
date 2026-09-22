@@ -1,0 +1,205 @@
+{
+  "extends": "intent.json",
+  "experiment_models": [
+    "Qwen3-8B",
+    "Qwen2.5-7B-Instruct",
+    "Gemma-4-26B-A4B",
+    "Llama-3.1-8B-Instruct"
+  ],
+  "model_domain_overrides": {
+    "Qwen3-8B": {
+      "math": {
+        "student_forward_batch_size": 2,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 451,
+        "execution_profile": "vllm_single_gpu"
+      },
+      "database": {
+        "student_generation_batch_size": 8,
+        "gpu_memory_fraction": 0.65,
+        "smoke_max_updates": 2,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 201,
+        "execution_profile": "vllm_single_gpu"
+      },
+      "actions": {
+        "expected_world_size": 4,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 435,
+        "matched_sft": {
+          "microbatch_size": 2
+        }
+      },
+      "code": {
+        "expected_world_size": 4,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 316
+      }
+    },
+    "Qwen2.5-7B-Instruct": {
+      "math": {
+        "student_forward_batch_size": 2,
+        "gpu_memory_fraction": 0.65,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 454,
+        "execution_profile": "vllm_single_gpu"
+      },
+      "database": {
+        "student_generation_batch_size": 8,
+        "gpu_memory_fraction": 0.65,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 214,
+        "execution_profile": "vllm_single_gpu"
+      },
+      "actions": {
+        "expected_world_size": 2,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 323,
+        "matched_sft": {
+          "microbatch_size": 4
+        }
+      },
+      "code": {
+        "expected_world_size": 1,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 322
+      }
+    },
+    "Gemma-4-26B-A4B": {
+      "math": {
+        "run_pretraining_validation": false,
+        "run_final_validation": false,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 428,
+        "matched_sft": {
+          "run_validation": false
+        }
+      },
+      "database": {
+        "student_forward_response_chunk_size": 128,
+        "attn_implementation": "flex_attention",
+        "flex_attention_kernel_options": {
+          "BLOCK_M": 32,
+          "BLOCK_N": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "bwd_BLOCK_M1": 32,
+          "bwd_BLOCK_N1": 32,
+          "bwd_BLOCK_M2": 32,
+          "bwd_BLOCK_N2": 32
+        },
+        "run_pretraining_validation": false,
+        "run_final_validation": false,
+        "save_validation_records": true,
+        "checkpoint_every": 5,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 307,
+        "matched_sft": {
+          "run_validation": false
+        }
+      },
+      "actions": {
+        "sources_per_update": 4,
+        "expected_admitted_sources": 447,
+        "matched_sft": {
+          "microbatch_size": 1,
+          "run_validation": false
+        }
+      },
+      "code": {
+        "student_forward_response_chunk_size": 256,
+        "attn_implementation": "flex_attention",
+        "flex_attention_kernel_options": {
+          "BLOCK_M": 32,
+          "BLOCK_N": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "bwd_BLOCK_M1": 32,
+          "bwd_BLOCK_N1": 32,
+          "bwd_BLOCK_M2": 32,
+          "bwd_BLOCK_N2": 32
+        },
+        "run_pretraining_validation": false,
+        "run_final_validation": false,
+        "checkpoint_every": 5,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 367,
+        "matched_sft": {
+          "run_validation": false
+        }
+      }
+    },
+    "Llama-3.1-8B-Instruct": {
+      "math": {
+        "student_forward_batch_size": 2,
+        "gpu_memory_fraction": 0.65,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 455,
+        "execution_profile": "vllm_single_gpu",
+        "distributed_timeout_seconds": 7200
+      },
+      "database": {
+        "student_generation_batch_size": 8,
+        "gpu_memory_fraction": 0.65,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 212,
+        "execution_profile": "vllm_single_gpu"
+      },
+      "actions": {
+        "expected_world_size": 2,
+        "sources_per_update": 4,
+        "expected_admitted_sources": 407,
+        "matched_sft": {
+          "microbatch_size": 2
+        }
+      },
+      "code": {
+        "expected_world_size": 1,
+        "sources_per_update": 8,
+        "expected_admitted_sources": 266
+      }
+    }
+  },
+  "domain_defaults": {
+    "save_validation_records": true,
+    "student_generation_backend": "hf",
+    "run_pretraining_validation": true,
+    "run_final_validation": true,
+    "require_teacher_competence": true
+  },
+  "execution_profiles": {
+    "vllm_single_gpu": {
+      "student_forward_response_chunk_size": 256,
+      "distributed_timeout_seconds": 7200,
+      "student_generation_backend": "vllm",
+      "student_vllm_timeout": 1800,
+      "student_vllm_max_num_seqs": 128,
+      "student_vllm_keep_last_adapters": 1,
+      "student_forward_token_budget": 16384,
+      "rollout_workers": 8,
+      "validation_rollout_workers": 8,
+      "run_pretraining_validation": false,
+      "save_validation_records": true,
+      "save_validation_progress": true,
+      "checkpoint_every": 5,
+      "save_optimizer_checkpoint": false,
+      "expected_world_size": 1
+    }
+  },
+  "models": {
+    "Gemma-4-26B-A4B": {
+      "domain_defaults": {
+        "student_generation_batch_size": 4,
+        "student_forward_batch_size": 2,
+        "student_generation_backend": "vllm",
+        "student_vllm_timeout": 600,
+        "student_vllm_max_num_seqs": 128,
+        "student_vllm_keep_last_adapters": 1,
+        "expected_world_size": 2
+      }
+    }
+  },
+  "matched_sft": {
+    "run_validation": true
+  }
+}
