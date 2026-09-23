@@ -5,12 +5,15 @@ These are source-task pools used to prepare model-specific Teacher targets.
 separate validation pool. Teacher admission can retain different subsets for
 different models.
 
+Actions, Math and Database include both pools. Code includes validation data
+and a training example.
+
 | File | Purpose |
 |---|---|
 | [actions/train.json](actions/train.json) | Actions training candidates. |
 | [actions/validation.json](actions/validation.json) | Actions validation candidates. |
-| `code/train.json` | Code training candidates; supplied as a separate large asset. |
-| [code/train_sample.json](code/train_sample.json) | One unchanged MBPP training task for inspecting the format; not a replacement for the full Code pool. |
+| `code/train.json` | Full Code training pool (not included). |
+| [code/train_sample.json](code/train_sample.json) | Code training example. |
 | [code/validation.json](code/validation.json) | Code validation candidates. |
 | [database/train.json](database/train.json) | Database training candidates before the reviewed corrections and admission. |
 | [database/validation.json](database/validation.json) | Database validation candidates processed by the same preparation flow. |

@@ -18,16 +18,12 @@ benchmark. See the [evaluation file guide](evaluation/README.md) and
 
 ## External assets
 
-The [Code training sample](training/code/train_sample.json) contains one unchanged
-MBPP task from the 500-source training pool, including its requirement shards,
-reference code, tests and Neutral/Retained/Revised conditions. It is provided
-for inspection only; the experiment configuration still requires the full pool.
+Actions, Math and Database training/validation task pools are included.
+Code includes validation data and a [training example](training/code/train_sample.json).
 
 - Download and place the Spider test-suite database variants under
   `spider/databases/`; see [Spider setup](spider/README.md).
-- Place the separate 500-source Code training pool at `training/code/train.json`.
-  The `code-training.tar.gz` asset contains this path; a public download link
-  has not yet been supplied.
+- Full Code training requires `training/code/train.json`, which is not included.
 - Obtain the model/tokenizer revisions in [configs/intent.json](../configs/intent.json)
   from their model providers.
 
