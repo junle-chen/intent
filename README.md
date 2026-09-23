@@ -125,6 +125,25 @@ Each mode runs its four conditions. Remove `--domains math` to evaluate all
 domains. Single-turn answers use a 1,000-token budget; multi-turn answers use
 4,096 tokens. Code scoring requires the requested callable interface.
 
+### API models
+
+To evaluate a model through an OpenAI-compatible Chat Completions API, fill in
+`INTENT_API_KEY` in `.env`, then use the provider's model name and API root URL
+(without `/v1`):
+
+```bash
+python scripts/run_evaluation.py --spec configs/experiments.json --mode single \
+  --api-mode openai --model your-model-name --base-url https://api.example.com \
+  --domains math --output-root runs/api/math/single
+```
+
+For multi-turn evaluation, use `--mode multi` and keep the User Simulator running
+as above. No local Assistant service is needed. A remote User Simulator can be
+selected with `--user-base-url`, `--user-model` and `--user-api-mode openai`;
+set its separate `INTENT_USER_API_KEY` in `.env`.
+For reasoning APIs that require `max_completion_tokens`, use
+`--api-mode openai_reasoning`.
+
 ## Intent-OPSD
 
 Teacher and Student share the same base checkpoint. Teacher stays frozen;
@@ -256,6 +275,7 @@ GPU IDs start at **0**. Each service and training process can select its own GPU
 | `--assistant-gpu` / `--user-gpu` | Assistant and User GPU IDs during SFT evaluation. |
 | `--role` | Service to launch: `user`, `teacher` (original checkpoint), or `student` (LoRA-enabled). |
 | `--model` | Config key for serving/training, e.g. `Qwen3-8B`; served API model name for evaluation, e.g. `Qwen/Qwen3-8B`. |
+| `--api-mode` / `--user-api-mode` | Evaluation request format: `openai` for compatible Chat Completions APIs, `openai_reasoning` for reasoning APIs, or `vllm` for local services (default). |
 | `--spec` | Configuration file, e.g. `configs/experiments.json` for the recorded experiment settings. |
 | `--mode` | Evaluation protocol: `single`, `multi`, `accumulation`, or `persistence`. |
 | `--domain` / `--domains` | One training domain, or evaluation domains such as `--domains math code`. Choices: `actions`, `code`, `database`, `math`. |

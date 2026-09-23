@@ -246,7 +246,8 @@ def run(args):
     client = ChatClient(
         base_url=args.base_url,
         model=args.model,
-        api_key=os.environ.get("DYNAMIC_LIC_API_KEY", "EMPTY"),
+        api_key=os.environ.get("INTENT_API_KEY") or os.environ.get("DYNAMIC_LIC_API_KEY", "EMPTY"),
+        api_mode=getattr(args, "api_mode", None),
     )
 
     def generate(job):
@@ -314,6 +315,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--api-mode", choices=("vllm", "openai", "openai_reasoning"))
     parser.add_argument("--output", required=True)
     parser.add_argument(
         "--dataset",

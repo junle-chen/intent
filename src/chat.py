@@ -28,12 +28,13 @@ class ChatClient:
         timeout: float = 600,
         max_retries: int = 3,
         trust_env: bool = True,
+        api_mode: str | None = None,
     ) -> None:
         from openai import OpenAI
 
         self.model = model
         requested_api_mode = os.environ.get("DYNAMIC_LIC_API_MODE", "")
-        self.api_mode = (
+        self.api_mode = api_mode if api_mode is not None else (
             requested_api_mode
             if self.model.startswith(_OPENAI_REASONING_MODEL_PREFIXES)
             else ""
@@ -145,7 +146,9 @@ class ChatClient:
                         n=samples,
                         seed=seed,
                         timeout=self.timeout,
-                        extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+                        **({} if api_mode == "openai" else {
+                            "extra_body": {"chat_template_kwargs": {"enable_thinking": False}}
+                        }),
                         **format_kwargs,
                     )
                 choices = sorted(response.choices, key=lambda choice: choice.index)
@@ -180,6 +183,8 @@ class ChatClient:
                             ),
                         }
                     )
+                elif api_mode == "openai":
+                    result["api_mode"] = api_mode
                 if effective_max_tokens != max_tokens:
                     result.update(
                         {
@@ -191,7 +196,7 @@ class ChatClient:
                 return contents, result
             except Exception as error:
                 last_error = error
-                if _CONTEXT_LENGTH_ERROR_RE.search(str(error)):
+                if api_mode != "openai" and _CONTEXT_LENGTH_ERROR_RE.search(str(error)):
                     try:
                         available = self._available_completion_tokens(messages)
                     except Exception:

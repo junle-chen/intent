@@ -22,12 +22,14 @@ def build_commands(args: argparse.Namespace, spec: dict) -> list[list[str]]:
     python = args.python or spec["runtimes"]["evaluation_python"]
     output = ROOT / args.output_root
     domains = ["--domains", *args.domains] if args.domains else []
+    api_mode = getattr(args, "api_mode", None)
+    user_api_mode = getattr(args, "user_api_mode", None)
     if args.mode == "single":
         return [[
             python, "-m", "src.evaluation.single_turn", "--base-url", args.base_url,
             "--model", args.model, "--dataset", dataset, "--output", str(output / f"{name}.jsonl"),
             "--workers", str(args.workers), "--max-tokens", str(evaluation["single_max_tokens"]),
-            *domains,
+            *domains, *(["--api-mode", api_mode] if api_mode else []),
         ] for name, dataset in evaluation["single_inputs"].items()]
 
     def multi(name, conditions, *, panel=None, cohort=False):
@@ -49,6 +51,10 @@ def build_commands(args: argparse.Namespace, spec: dict) -> list[list[str]]:
             "--log-root", str(output / name / "logs"),
             "--result-root", str(output / name / "summary"), "--keep-checkpoint", *domains,
         ]
+        if api_mode:
+            command += ["--assistant-api-mode", api_mode]
+        if user_api_mode:
+            command += ["--user-api-mode", user_api_mode]
         if cohort:
             command += ["--task-id-file", evaluation["accumulation_task_ids"]]
         if panel:
@@ -72,9 +78,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--spec", default=str(DEFAULT_SPEC))
     parser.add_argument("--mode", choices=("single", "multi", "accumulation", "persistence"), required=True)
     parser.add_argument("--model", required=True, help="Assistant model name served at --base-url")
+    parser.add_argument("--api-mode", choices=("vllm", "openai", "openai_reasoning"),
+                        help="request format for the evaluated model (default: local vLLM)")
     parser.add_argument("--base-url", required=True, help="service root without /v1")
     parser.add_argument("--user-base-url", default="http://127.0.0.1:8040")
     parser.add_argument("--user-model")
+    parser.add_argument("--user-api-mode", choices=("vllm", "openai", "openai_reasoning"),
+                        help="request format for the User Simulator (default: local vLLM)")
     parser.add_argument("--domains", nargs="+", choices=("actions", "code", "database", "math"))
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--limit", type=int, help="multi-turn smoke-test source count")

@@ -1534,20 +1534,26 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             }
         )
     manifest_path = output.with_suffix(".manifest.json")
+    for role in ("assistant", "user"):
+        mode = getattr(args, f"{role}_api_mode", None)
+        if mode is not None:
+            manifest[f"{role}_api_mode"] = mode
     if manifest_path.exists() and not args.force:
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
         if previous != manifest:
             raise ValueError(f"run manifest changed: {manifest_path}")
     write_json(manifest_path, manifest)
 
-    api_key = os.environ.get("DYNAMIC_LIC_API_KEY", "EMPTY")
+    api_key = os.environ.get("INTENT_API_KEY") or os.environ.get("DYNAMIC_LIC_API_KEY", "EMPTY")
+    user_api_key = os.environ.get("INTENT_USER_API_KEY") or os.environ.get("DYNAMIC_LIC_API_KEY", "EMPTY")
     user_client = (
         CanonicalReplayClient()
         if canonical_replay
         else ChatClient(
             base_url=args.user_base_url,
             model=args.user_model,
-            api_key=api_key,
+            api_key=user_api_key,
+            api_mode=getattr(args, "user_api_mode", None),
             trust_env=not disable_env_proxy,
         )
     )
@@ -1555,6 +1561,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         base_url=args.assistant_base_url,
         model=args.assistant_model,
         api_key=api_key,
+        api_mode=getattr(args, "assistant_api_mode", None),
         trust_env=not disable_env_proxy,
     )
     if bool(args.final_assistant_base_url) != bool(args.final_assistant_model):
@@ -1566,6 +1573,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             base_url=args.final_assistant_base_url,
             model=args.final_assistant_model,
             api_key=api_key,
+            api_mode=getattr(args, "assistant_api_mode", None),
             trust_env=not disable_env_proxy,
         )
         if args.final_assistant_model
@@ -1823,6 +1831,7 @@ def main() -> None:
     )
     parser.add_argument("--user-base-url", default="http://127.0.0.1:8040")
     parser.add_argument("--user-model", default="Qwen/Qwen3.6-27B")
+    parser.add_argument("--user-api-mode", choices=("vllm", "openai", "openai_reasoning"))
     parser.add_argument(
         "--source-turn-policy",
         choices=SOURCE_TURN_POLICIES,
@@ -1830,6 +1839,7 @@ def main() -> None:
     )
     parser.add_argument("--assistant-base-url", required=True)
     parser.add_argument("--assistant-model", required=True)
+    parser.add_argument("--assistant-api-mode", choices=("vllm", "openai", "openai_reasoning"))
     parser.add_argument("--user-runtime")
     parser.add_argument("--assistant-runtime")
     parser.add_argument("--final-assistant-base-url")
