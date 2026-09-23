@@ -78,8 +78,9 @@ answer in `conditions[0].answer`. Select domains with `--domains`.
 Depth-study inputs are in `data/evaluation/k.json`.
 
 Training and validation task pools for **Actions, Math and Database** are included
-under `data/training/`. A [Code training example](data/training/code/train_sample.json)
-is also provided. Database additionally requires the
+under `data/training/`. The full Code training file exceeds GitHub's per-file size
+limit for regular Git repositories, so we provide a
+[Code training example](data/training/code/train_sample.json). Database additionally requires the
 [Spider SQLite assets](data/spider/README.md). See the [data guide](data/README.md)
 for details.
 
