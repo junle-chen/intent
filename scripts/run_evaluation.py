@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -80,8 +81,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--model", required=True, help="Assistant model name served at --base-url")
     parser.add_argument("--api-mode", choices=("vllm", "openai", "openai_reasoning"),
                         help="request format for the evaluated model (default: local vLLM)")
-    parser.add_argument("--base-url", required=True, help="service root without /v1")
-    parser.add_argument("--user-base-url", default="http://127.0.0.1:8040")
+    parser.add_argument("--base-url", default=os.environ.get("INTENT_BASE_URL") or None,
+                        help="service root without /v1 (default: INTENT_BASE_URL)")
+    parser.add_argument("--user-base-url", default=os.environ.get("INTENT_USER_BASE_URL") or "http://127.0.0.1:8040")
     parser.add_argument("--user-model")
     parser.add_argument("--user-api-mode", choices=("vllm", "openai", "openai_reasoning"),
                         help="request format for the User Simulator (default: local vLLM)")
@@ -92,6 +94,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--python")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if not args.base_url:
+        parser.error("set INTENT_BASE_URL in .env or pass --base-url")
     if args.workers < 1 or (args.limit is not None and args.limit < 1):
         parser.error("workers and limit must be positive")
     if args.mode == "single" and args.limit is not None:

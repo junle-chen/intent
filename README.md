@@ -128,19 +128,20 @@ domains. Single-turn answers use a 1,000-token budget; multi-turn answers use
 ### API models
 
 To evaluate a model through an OpenAI-compatible Chat Completions API, fill in
-`INTENT_API_KEY` in `.env`, then use the provider's model name and API root URL
-(without `/v1`):
+`INTENT_BASE_URL` (API root without `/v1`) and `INTENT_API_KEY` in `.env`, then use
+the provider's model name:
 
 ```bash
 python scripts/run_evaluation.py --spec configs/experiments.json --mode single \
-  --api-mode openai --model your-model-name --base-url https://api.example.com \
+  --api-mode openai --model your-model-name \
   --domains math --output-root runs/api/math/single
 ```
 
+`--base-url` overrides the address in `.env` when supplied.
 For multi-turn evaluation, use `--mode multi` and keep the User Simulator running
 as above. No local Assistant service is needed. A remote User Simulator can be
-selected with `--user-base-url`, `--user-model` and `--user-api-mode openai`;
-set its separate `INTENT_USER_API_KEY` in `.env`.
+selected with `--user-model` and `--user-api-mode openai`; set its
+`INTENT_USER_BASE_URL` and `INTENT_USER_API_KEY` in `.env`.
 For reasoning APIs that require `max_completion_tokens`, use
 `--api-mode openai_reasoning`.
 
