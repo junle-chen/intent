@@ -234,9 +234,10 @@ Use the same evaluation command with `--mode accumulation` or `--mode persistenc
 Each mode runs its own baseline. Compare changes within the same model, domain
 and cohort.
 
-Use `--spec configs/experiments.json` for the paper's model/domain recipes.
-It inherits the shared settings from `configs/intent.json`. Derive matched SFT from the
-corresponding OPSD run's config directory, as shown above.
+Use `configs/experiments.json` to run the paper's experiments. It automatically
+loads the shared configuration from `configs/intent.json`.
+
+Derive matched SFT from the corresponding OPSD run's config directory, as shown above.
 
 `extends` is relative to the config file; nested objects merge, while scalar
 values and lists replace inherited values. For a new model, extend `intent.json`

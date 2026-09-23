@@ -5,8 +5,8 @@
 | [intent.json](intent.json) | Shared model revisions, User Simulator, data paths, method defaults, vLLM serving and evaluation settings; the starting point for new experiments. |
 | [experiments.json](experiments.json) | Inherits `intent.json` and specifies the paper's model/domain experiment settings. |
 
-Use `--spec configs/experiments.json` for the paper's model/domain recipes.
-Shared settings are inherited from `intent.json`.
+Use `configs/experiments.json` to run the paper's experiments. It automatically
+loads the shared configuration from `configs/intent.json`.
 
 `extends` resolves relative to the configuration file. Nested objects merge;
 scalar values and lists replace inherited values. The loader is
