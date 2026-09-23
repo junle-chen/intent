@@ -96,7 +96,8 @@ python scripts/serve_model.py \
   --role teacher --model Qwen3-8B --gpus 0 --port 8000
 ```
 
-For multi-turn evaluation, start the User Simulator in another terminal:
+The User Simulator uses `Qwen/Qwen3.6-27B`, as specified in the configuration.
+For multi-turn evaluation, start it in another terminal:
 
 ```bash
 python scripts/serve_model.py \
