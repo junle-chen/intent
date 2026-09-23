@@ -12,9 +12,6 @@ source .venv/bin/activate
 pip install --no-deps -r requirements.txt
 ```
 
-Verified in a fresh environment with one Qwen3-8B LoRA update and short
-Base/LoRA generation through vLLM.
-
 Activate `.venv` in each terminal used below.
 Install `tmux` for the experiment launchers.
 
