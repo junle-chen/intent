@@ -1,7 +1,7 @@
 # Direct evaluation, training and serving dependencies.
-# Python 3.12 / Linux x86_64; see README.md for the Transformers override.
+# Python 3.12 / Linux x86_64; CUDA toolkit required to build causal-conv1d.
 accelerate==1.13.0
-causal-conv1d @ https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl
+causal-conv1d==1.7.0
 flash-linear-attention==0.5.2
 httpx==0.28.1
 numpy==2.2.6
@@ -11,7 +11,7 @@ protobuf==6.33.6
 python-dotenv==1.2.2
 sentencepiece==0.2.1
 sqlparse==0.6.0
-torch==2.10.0
+torch==2.11.0
 tqdm==4.67.3
 transformers==5.8.0
-vllm==0.19.0
+vllm==0.20.0

@@ -5,19 +5,18 @@ Code for **You Changed Your Mind, The Model Didn’t: Demystifying Intent in Mul
 ## Installation
 
 Install the shared evaluation, training and serving environment
-(Python 3.12 on Linux x86_64):
+(Python 3.12 on Linux x86_64, with a compatible NVIDIA driver and CUDA 13.0 toolkit):
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install uv
-uv pip install -r requirements.txt --overrides <(printf 'transformers==5.8.0\n')
+uv pip install -r requirements.txt --build-constraints requirements.txt
 ```
 
 `requirements.txt` lists direct dependencies and model-specific tokenizer/kernel
-support; the installer resolves their dependencies automatically. The Transformers
-override preserves the existing 5.8.0 runtime despite vLLM/compressed-tensors
-metadata requiring `<5`; `pip check` reports those two known version conflicts.
+support. The build constraint compiles `causal-conv1d` against the pinned PyTorch
+version; ensure CUDA 13.0's `nvcc` is on `PATH` and set `CUDA_HOME` if needed.
 
 Activate `.venv` in each terminal used below.
 Install `tmux` for the experiment launchers.
