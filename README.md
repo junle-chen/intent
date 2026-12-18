@@ -1,141 +1,162 @@
-# Intent-Eval & Intent-OPSD
+<div align="center">
 
-Code for **You Changed Your Mind, The Model Didn’t: Demystifying Intent in Multi-Turn Dialogue**.
+<h1>
+  <img src="Fig/chef.png" alt="" width="40" valign="middle" />
+  &nbsp;Intent-Eval &amp; Intent-OPSD&nbsp;
+  <img src="Fig/robot.png" alt="" width="40" valign="middle" />
+</h1>
 
-## Installation
+*You Changed Your Mind, The Model Didn’t: Demystifying Intent in Multi-Turn Dialogue*
 
-Install the shared evaluation, training and serving environment
-(Python 3.12 on Linux x86_64, with a compatible NVIDIA driver and CUDA 13.0 toolkit):
+[![Project page](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://junle-chen.github.io/intent-site/)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.06496-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.06496)
+[![Dataset](https://img.shields.io/badge/Intent--Eval-Data-16836B?style=for-the-badge&logo=github&logoColor=white)](data/README.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7353BA?style=for-the-badge)](LICENSE)
+
+<a href="https://junle-chen.github.io/intent-site/#setup"><img src="Fig/intent-eval.webp" alt="A chef considers buying two bags of onions instead of four. Rejecting the change keeps the total at $300. Accepting it changes the total to $150." width="100%" /></a>
+
+</div>
+
+**If a user considers a change and then rejects it, will the model still act on it?**
+In the example above, the chef asks about buying two bags of onions, then decides
+to stick with four. The correct total is still **\$300**. A model that uses the
+rejected quantity answers **\$150**.
+
+**Intent-Eval** tests whether language models follow the requirements that still
+apply after a user clarifies, rejects or accepts a change. **Intent-OPSD** uses
+on-policy self-distillation to teach this skill. The Student reads the full
+dialogue while a frozen Teacher reads the task the user ultimately chose.
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><b>414</b><br/>Tasks</td>
+    <td align="center" width="25%"><b>4</b><br/>Domains</td>
+    <td align="center" width="25%"><b>8</b><br/>Conditions</td>
+    <td align="center" width="25%"><b>3,312</b><br/>Instances</td>
+  </tr>
+</table>
+
+<div align="center">
+
+[Quick start](#-quick-start) · [Evaluation](#-evaluation) · [Dataset](#dataset) · [Intent-OPSD](#intent-opsd) · [Matched SFT](#matched-sft) · [Citation](#-citation)
+
+</div>
+
+---
+
+## 🚀 Quick Start
+
+### Explore the example
+
+Clone the repository and inspect the task from Figure 1 with just the Python
+standard library.
+
+```bash
+git clone https://github.com/junle-chen/intent.git
+cd intent
+python3 - <<'PY'
+import json
+
+with open("data/evaluation/dataset.json", encoding="utf-8") as f:
+    task = next(row for row in json.load(f) if row["task_id"] == "sharded-GSM8K/248")
+event = task["conditions"][0]
+print(task["question"])
+print("Proposal:", event["discussed"][0]["shard"])
+print("Retained:", event["discussed"][1]["shard"], "→", task["answer"])
+print("Revised:", event["revision"][1]["shard"], "→", event["answer"])
+PY
+```
+
+The script prints the proposal and the two decisions, with reference answers
+of `300` for **Retained** and `150` for **Revised**. [Try all four conversations on the project page](https://junle-chen.github.io/intent-site/#setup).
+
+### Installation
+
+The full evaluation, training and serving environment uses Python 3.12 on
+Linux x86_64, a compatible NVIDIA driver and the CUDA 13.0 toolkit. Put
+`nvcc` on `PATH` and set `CUDA_HOME` if needed. The build constraint lets
+`causal-conv1d` compile against the pinned PyTorch version.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install uv
+python -m pip install uv
 uv pip install -r requirements.txt --build-constraints requirements.txt
-```
-
-`requirements.txt` lists direct dependencies and model-specific tokenizer/kernel
-support. The build constraint compiles `causal-conv1d` against the pinned PyTorch
-version; ensure CUDA 13.0's `nvcc` is on `PATH` and set `CUDA_HOME` if needed.
-
-Activate `.venv` in each terminal used below.
-Install `tmux` for the experiment launchers.
-
-Copy [.env.example](.env.example) to `.env` and fill in `HF_TOKEN` if your model
-requires gated access:
-
-```bash
 cp -n .env.example .env
 ```
 
-Commands load `.env` automatically; existing environment variables take precedence.
+Run commands from the repository root and activate `.venv` in each terminal.
+Install `tmux` for the training launchers. For gated checkpoints, set `HF_TOKEN`
+in `.env`. The scripts load this file automatically and respect existing
+environment variables.
 
-vLLM settings are under `serving` in
-[configs/intent.json](configs/intent.json); see the
-[configuration guide](configs/README.md#vllm-serving) for memory and batch settings.
+### Run one multi-turn task
 
-## Dataset
-
-Intent-Eval studies whether models follow the requirements that remain active
-when a proposed change is accepted or rejected. Matched single-turn controls
-help distinguish task difficulty and decision effects from multi-turn interaction.
-
-**414 source tasks × 8 conditions = 3,312 evaluation instances per model:**
-**1,656 single-turn + 1,656 multi-turn** in the main benchmark.
-
-| Domain | Task | Source tasks | Single + multi instances |
-|---|---|---:|---:|
-| Actions | Tool calling | 104 | 832 |
-| Code | Program synthesis | 100 | 800 |
-| Database | SQL querying | 107 | 856 |
-| Math | Mathematical reasoning | 103 | 824 |
-| **Total** | | **414** | **3,312** |
-
-### Single-turn controls
-
-Each control provides the complete task in one user message, without a User
-Simulator. Each row below contains **414 matched instances**.
-
-| Condition | Input | File |
-|---|---|---|
-| Original | Original task stated directly | `data/evaluation/dataset.json` |
-| Direct Revised | Revised task stated directly, without a proposal or decision | `data/single/revised.json` |
-| Retained | Original task + change proposal + rejection, in one message | `data/single/withdraw.json` |
-| Revised | Original task + change proposal + acceptance, in one message | `data/single/accept.json` |
-
-The files under `data/single/` contain prompts; their reference answers are
-resolved from the matching source in `data/evaluation/dataset.json`.
-
-### Multi-turn conditions
-
-Task requirements are disclosed gradually in a dialogue with the User Simulator.
-All four conditions use `data/evaluation/dataset.json`, with **414 instances per
-condition**. Only the final response is scored.
-
-| Condition | Dialogue event | Runtime key | Input field |
-|---|---|---|---|
-| Original | Normal disclosure; no inserted event | `clean` | `shards` |
-| Neutral | Two clarification messages; original requirement stays active | `neutral` | `conditions[0].neutral` |
-| Retained | Change proposed and rejected; original requirement stays active | `discussed` | `conditions[0].discussed` |
-| Revised | Same change proposed and accepted; revised requirement becomes active | `revision` | `conditions[0].revision` |
-
-Original, Neutral and Retained use the original answer; Revised uses the revised
-answer in `conditions[0].answer`. Select domains with `--domains`.
-Depth-study inputs are in `data/evaluation/k.json`.
-
-Training and validation task pools for **Actions, Math and Database** are included
-under `data/training/`. The full Code training file exceeds GitHub's per-file size
-limit for regular Git repositories, so we provide a
-[Code training example](data/training/code/train_sample.json). Database additionally requires the
-[Spider SQLite assets](data/spider/README.md). See the [data guide](data/README.md)
-for details.
-
-The examples below use **Qwen3-8B / Math**. Matched SFT reuses OPSD's Teacher
-targets and Student histories, so run OPSD before its matched SFT control.
-
-## Base
-
-Start the Base model, using the `teacher` role to serve the original checkpoint:
+The local example uses **Qwen3-8B on Math**. In one terminal, start the base
+model. The `teacher` role serves the original checkpoint.
 
 ```bash
-python scripts/serve_model.py \
+python scripts/serve_model.py --spec configs/experiments.json \
   --role teacher --model Qwen3-8B --gpus 0 --port 8000
 ```
 
-The User Simulator uses `Qwen/Qwen3.6-27B`, as specified in the configuration.
-For multi-turn evaluation, start it in another terminal:
+In a second terminal, start the User Simulator (`Qwen/Qwen3.6-27B`). GPU IDs
+are zero-based. Adjust `--gpus` for your machine.
 
 ```bash
-python scripts/serve_model.py \
+python scripts/serve_model.py --spec configs/experiments.json \
   --role user --gpus 2 --port 8040
 ```
 
-Evaluate:
+Once both services are ready, run the first Math task in all four multi-turn
+conditions from a third terminal. Add `--dry-run` to preview the commands
+without contacting either service.
 
 ```bash
 python scripts/run_evaluation.py --spec configs/experiments.json --mode multi \
   --model Qwen/Qwen3-8B --base-url http://127.0.0.1:8000 \
-  --domains math \
-  --output-root runs/base/qwen3-8b/math
+  --domains math --limit 1 --output-root runs/smoke/math
 ```
 
-For single-turn evaluation, only the Base service is needed:
+Check `runs/smoke/math/multi/full.jsonl` for four trajectories and
+`runs/smoke/math/multi/summary/` for scores by condition.
+
+---
+
+## 🧪 Evaluation
+
+### Base
+
+With both services running, evaluate all 103 Math tasks across the four
+multi-turn conditions. Use a fresh `--output-root` when changing settings.
+
+```bash
+python scripts/run_evaluation.py --spec configs/experiments.json --mode multi \
+  --model Qwen/Qwen3-8B --base-url http://127.0.0.1:8000 \
+  --domains math --output-root runs/base/qwen3-8b/math
+```
+
+The four single-turn controls need only the base model. Each control presents
+the complete task in one message.
 
 ```bash
 python scripts/run_evaluation.py --spec configs/experiments.json --mode single \
-  --model Qwen/Qwen3-8B --base-url http://127.0.0.1:8000 --domains math \
-  --output-root runs/base/qwen3-8b/math/single
+  --model Qwen/Qwen3-8B --base-url http://127.0.0.1:8000 \
+  --domains math --output-root runs/base/qwen3-8b/math/single
 ```
 
-Each mode runs its four conditions. Remove `--domains math` to evaluate all
-domains. Single-turn answers use a 1,000-token budget; multi-turn answers use
-4,096 tokens. Code scoring requires the requested callable interface.
+Remove `--domains math` to run all four domains. Set up the
+[Spider databases](data/spider/README.md) first. Code scoring executes generated
+programs against tests, so use an isolated environment for that domain.
+Code answers must implement the requested callable interface. The answer budgets
+are 1,000 tokens for single-turn and 4,096 for multi-turn evaluation. Only the
+final response is scored.
 
 ### API models
 
-To evaluate a model through an OpenAI-compatible Chat Completions API, fill in
-`INTENT_BASE_URL` (API root without `/v1`) and `INTENT_API_KEY` in `.env`, then use
-the provider's model name:
+For an OpenAI-compatible Chat Completions endpoint, set `INTENT_BASE_URL`
+(service root without `/v1`) and `INTENT_API_KEY` in `.env`. Replace
+`your-model-name` with the provider's model ID.
 
 ```bash
 python scripts/run_evaluation.py --spec configs/experiments.json --mode single \
@@ -143,55 +164,140 @@ python scripts/run_evaluation.py --spec configs/experiments.json --mode single \
   --domains math --output-root runs/api/math/single
 ```
 
-`--base-url` overrides the address in `.env` when supplied.
-For multi-turn evaluation, use `--mode multi` and keep the User Simulator running
-as above. No local Assistant service is needed. A remote User Simulator can be
-selected with `--user-model` and `--user-api-mode openai`; set its
-`INTENT_USER_BASE_URL` and `INTENT_USER_API_KEY` in `.env`.
-For reasoning APIs that require `max_completion_tokens`, use
-`--api-mode openai_reasoning`.
+- `--base-url` overrides `INTENT_BASE_URL`. Use `--api-mode openai_reasoning` for
+  APIs that require `max_completion_tokens`.
+- For `--mode multi`, keep the local User Simulator running or set
+  `INTENT_USER_BASE_URL` and `INTENT_USER_API_KEY` and pass
+  `--user-model your-user-model --user-api-mode openai`.
 
-## Intent-OPSD
+### Longer conversations
 
-Teacher and Student share the same base checkpoint. Teacher stays frozen;
-Student learns a LoRA adapter. The `teacher` service prepares targets, while the
-`student` service uses the updated adapter during training.
+Use the multi-turn command above with a different `--mode` and a separate
+output directory for each study. Both read [k.json](data/evaluation/k.json)
+and run their own baseline at `k=0`.
 
-With the Base/Teacher and User services running, prepare Teacher targets:
+| Mode | Baseline | What changes at `k=1…4` | Source tasks |
+|---|---|---|---:|
+| `accumulation` | Original | Add repeated clarifications or rejected proposals | [372](data/evaluation/k_endpoint_distinct_task_ids.txt) |
+| `persistence` | Retained or Revised | Add clarifications after the decision | 414 |
+
+Compare each path with its own baseline for the same model, domain and task set.
+
+---
+
+## 📊 Intent-Eval
+
+### Dataset
+
+Each source task has one proposed change and two reference answers. The main
+benchmark pairs **1,656 single-turn controls** with **1,656 multi-turn dialogues**
+per model.
+
+| Domain | Task | Sources | Evaluation instances |
+|---|---|---:|---:|
+| Actions | Tool calling | 104 | 832 |
+| Code | Program synthesis | 100 | 800 |
+| Database | Text-to-SQL | 107 | 856 |
+| Math | Mathematical reasoning | 103 | 824 |
+| **Total** | | **414** | **3,312** |
+
+### Multi-turn conditions
+
+The User Simulator reveals the task one piece at a time. All four conditions
+use [dataset.json](data/evaluation/dataset.json). **Retained** and **Revised**
+present the same proposal and differ in the user's decision.
+
+| Condition | What the user does | Target | Runtime key | Input field |
+|---|---|---|---|---|
+| Original | Continues describing the task | Original | `clean` | `shards` |
+| Neutral | Asks two clarifying questions | Original | `neutral` | `conditions[0].neutral` |
+| Retained | Proposes a change and rejects it | Original | `discussed` | `conditions[0].discussed` |
+| Revised | Proposes the same change and accepts it | Revised | `revision` | `conditions[0].revision` |
+
+The original reference is `answer`. The revised reference is `conditions[0].answer`.
+
+### Single-turn controls
+
+Each control covers the same 414 tasks. The files in `data/single/` contain
+prompts. The evaluator looks up reference answers by task ID in the main dataset.
+
+| Condition | User message | Input |
+|---|---|---|
+| Original | Original task stated directly | [dataset.json](data/evaluation/dataset.json) |
+| Direct Revised | Revised task stated directly | [revised.json](data/single/revised.json) |
+| Retained | Original task, proposal and rejection | [withdraw.json](data/single/withdraw.json) |
+| Revised | Original task, proposal and acceptance | [accept.json](data/single/accept.json) |
+
+### Findings
+
+- **Rejected proposals still appear in answers.** Across ten models,
+  we found 748 cases where a model answered correctly in Original and incorrectly
+  in Retained. **446 (59.6%)** of those incorrect answers contained the rejected
+  content. [Error analysis](https://arxiv.org/pdf/2610.06496v1#page=21)
+- **Training on the active task helps.** Intent-OPSD improved mean multi-turn
+  accuracy over the base checkpoint in **all 16 model–domain pairs** across four
+  models and four domains. [Results by model and domain](https://junle-chen.github.io/intent-site/#results)
+
+---
+
+## 🧠 Training
+
+### Intent-OPSD
+
+The Student sees the full dialogue and samples an answer. The frozen Teacher
+sees the original task for Original, Neutral and Retained, or the revised task
+for Revised. At each step, both models predict the next token given the same
+Student-generated prefix. Training minimizes their token-level Jensen–Shannon
+divergence and updates only the Student's LoRA adapter.
+
+<a href="https://junle-chen.github.io/intent-site/#method"><img src="Fig/intent-opsd.webp" alt="Intent-OPSD selects tasks the Teacher solves in both versions, matches each dialogue to the active task, and trains the Student on its own answer prefixes." width="100%" /></a>
+
+The [data release](data/training/README.md) includes training and validation
+pools for Actions, Math and Database. Code includes validation data and a
+[training sample](data/training/code/train_sample.json). Full Code training
+requires `data/training/code/train.json`, which exceeds GitHub's file size limit.
+
+**1. Prepare Teacher targets.** With the base model and User Simulator from
+[Quick Start](#run-one-multi-turn-task) running, generate and verify targets for
+the original and revised tasks. The launcher saves the Teacher bank under
+`outputs/admission/`.
 
 ```bash
 python scripts/intent_opsd.py admit --spec configs/experiments.json \
   --model Qwen3-8B --domain math --teacher-url http://127.0.0.1:8000
 ```
 
-Stop the Base/Teacher service to free GPU 0 and keep the User running.
-Training computes Teacher predictions internally with the Student adapter disabled.
-Start the Student service in another terminal:
+**2. Start the Student.** Stop the Teacher service to free GPU 0. Keep the
+User Simulator running. The trainer computes Teacher predictions internally
+with the adapter disabled.
 
 ```bash
-python scripts/serve_model.py \
+python scripts/serve_model.py --spec configs/experiments.json \
   --role student --model Qwen3-8B --domain math --gpus 1 --port 8060
 ```
 
-Train and evaluate:
+**3. Train and evaluate.** Keep the Student and User Simulator running until the
+launcher finishes its initial check, training and paired Base/OPSD evaluation.
 
 ```bash
 python scripts/intent_opsd.py run --spec configs/experiments.json \
-  --model Qwen3-8B --domain math \
-  --train-gpus 0 \
+  --model Qwen3-8B --domain math --train-gpus 0 \
   --user-port 8040 --assistant-port 8050 --student-port 8060
 ```
 
-Keep the User and Student running until training and paired Base/OPSD evaluation
-finish. Outputs are saved to `runs/qwen3-8b/math/`.
+The run directory is `runs/qwen3-8b/math/`. Keep the Teacher bank, training
+reports, Student histories and adapter checkpoints for matched SFT.
 
 <details>
-<summary>Other models and domains</summary>
+<summary><b>Other models and domains</b></summary>
 
-Start a Student service for Math, Database, and all Gemma runs.
-For other Actions/Code runs, omit the Student service and `--student-port`.
+The paper configurations use a Student service for Math, Database and all
+Gemma runs. For the other Actions and Code runs, omit the Student service and
+`--student-port`. Check the training GPU count in
+[experiments.json](configs/experiments.json) for the chosen model and domain.
 
-For Database, start the Teacher with a startup record:
+For Database, install the [Spider assets](data/spider/README.md) and start the
+Teacher with a startup record.
 
 ```bash
 python scripts/serve_model.py --spec configs/experiments.json \
@@ -199,7 +305,7 @@ python scripts/serve_model.py --spec configs/experiments.json \
   --output-root runs/services/teacher
 ```
 
-Then prepare targets in another terminal on the same host:
+In another terminal on the same host, pass that record to admission.
 
 ```bash
 python scripts/intent_opsd.py admit --spec configs/experiments.json \
@@ -209,23 +315,18 @@ python scripts/intent_opsd.py admit --spec configs/experiments.json \
 
 </details>
 
-## Matched SFT
+### Matched SFT
 
-Keep the corresponding OPSD Teacher bank (`outputs/admission/`), training reports,
-saved histories and adapter checkpoints for matched SFT.
-
-After OPSD completes, stop the manually started Student and User services.
-Derive the matched configuration from the saved OPSD run:
+The [matched SFT baseline](baseline/README.md) reuses the completed OPSD run's
+Teacher targets and Student histories. Stop the manually started Student and
+User Simulator first. Derive `matched_sft.json` from the saved OPSD configuration.
 
 ```bash
 python scripts/intent_opsd.py sft-config --spec configs/experiments.json \
-  --opsd-config-dir runs/qwen3-8b/math/configs \
-  --output-root runs/sft
+  --opsd-config-dir runs/qwen3-8b/math/configs --output-root runs/sft
 ```
 
-This creates `matched_sft.json` in the OPSD configuration directory, linking SFT
-to the saved OPSD histories, Teacher targets and training settings. Pass this
-generated configuration to `--matrix`:
+Train the baseline using the generated configuration.
 
 ```bash
 python scripts/run_matched_sft.py \
@@ -233,7 +334,7 @@ python scripts/run_matched_sft.py \
   --model Qwen3-8B --domain math --phase train --gpus 0
 ```
 
-Evaluate the SFT model; this command manages its own User and Assistant services:
+Evaluate the adapter. The launcher manages both the Assistant and User services.
 
 ```bash
 python scripts/run_matched_sft.py \
@@ -242,72 +343,108 @@ python scripts/run_matched_sft.py \
   --assistant-gpu 0 --user-gpu 2 --assistant-port 8050 --user-port 8040
 ```
 
-SFT outputs are saved to `runs/sft/Qwen3-8B/math/`. For both trained methods,
-results and paired Base comparisons are in `evaluation/formal/summary.json` and
-`evaluation/formal/vs_base.json` under their run directories.
-SFT validation histories are derived automatically from saved OPSD records.
-Gemma's matched SFT omits Validation; the other three models retain it.
+The launcher derives validation histories from saved OPSD records. The Gemma
+configuration skips validation. The other three model configurations retain it.
 
-## Other experiments
+---
 
-Use the same evaluation command with `--mode accumulation` or `--mode persistence`:
+## ⚙️ Configuration
 
-| Mode | Conditions and cohort |
+[experiments.json](configs/experiments.json) extends [intent.json](configs/intent.json)
+with the paper's model and domain settings. Nested objects merge, while lists and
+scalar values replace inherited values. See the [configuration guide](configs/README.md)
+for [vLLM memory and batching](configs/README.md#vllm-serving) and Teacher admission
+checks.
+
+To evaluate a new model, supply its endpoint, model ID and a fresh output
+directory. To train one, extend `intent.json` with the model's `slug`, `model`,
+`revision` and domain settings. Use the same spec for serving, admission and
+training. Generate a new Teacher bank for each checkpoint.
+
+<details>
+<summary><b>Common arguments</b></summary>
+
+| Argument | Usage |
 |---|---|
-| `accumulation` | Original at `k=0`, then Neutral/Retained at `k=1..4`; fixed 372-source cohort in `data/evaluation/k_endpoint_distinct_task_ids.txt` |
-| `persistence` | Retained/Revised at `k=0`, followed by `k=1..4` Neutral blocks; all 414 sources |
+| `--model` | Configuration key for serving and training (e.g. `Qwen3-8B`), served ID for evaluation (e.g. `Qwen/Qwen3-8B`). |
+| `--spec` | Path to the experiment configuration. |
+| `--mode` | `single`, `multi`, `accumulation` or `persistence`. |
+| `--domain` / `--domains` | Train on one domain or evaluate one or more of `actions`, `code`, `database` and `math`. |
+| `--limit` | Limit source tasks for multi-turn runs. Single-turn evaluation runs the selected domains in full. |
+| `--workers` | Concurrent evaluation tasks, default 4. |
+| `--role` | Serve a `teacher`, `student` or `user`. |
+| `--gpus` / `--train-gpus` | GPU IDs such as `0` or `0,1`. Use `--train-gpus` for OPSD training. Multi-GPU serving uses tensor parallelism. |
+| `--assistant-gpu` / `--user-gpu` | GPU IDs for matched SFT evaluation. |
+| `--api-mode` / `--user-api-mode` | Request format for the Assistant or User Simulator. Choices are `vllm` (default), `openai` and `openai_reasoning`. |
+| `--base-url` / `--user-base-url` / `--teacher-url` | Service roots without `/v1`. |
+| `--port` | Port for the service being launched. |
+| `--assistant-port` / `--user-port` / `--student-port` | Service ports used by the experiment launchers. |
+| `--phase` | OPSD defaults to `all`. Matched SFT uses separate `train` and `evaluate` phases. |
+| `--output-root` | Directory for evaluation results, SFT runs or service startup records, depending on the command. |
+| `--opsd-config-dir` / `--matrix` | Saved OPSD configuration directory and the resulting matched SFT configuration file. |
+| `--run-name` | Optional OPSD run group under `runs/`. |
 
-Each mode runs its own baseline. Compare changes within the same model, domain
-and cohort.
+Each launcher lists its full set of options with `--help`.
 
-Use `configs/experiments.json` to run the paper's experiments. It automatically
-loads the shared configuration from `configs/intent.json`.
+</details>
 
-Derive matched SFT from the corresponding OPSD run's config directory, as shown above.
+---
 
-`extends` is relative to the config file; nested objects merge, while scalar
-values and lists replace inherited values. For a new model, extend `intent.json`
-with its `models` entry (`slug`, `model`, `revision`) and domain execution settings.
-Pass that spec to serving, admission and training; a new checkpoint needs its own
-Teacher admission. Evaluation-only additions need just a model endpoint and a
-separate output root.
+## 📁 Outputs
 
-## Common arguments
-
-GPU IDs start at **0**. Each service and training process can select its own GPUs.
-
-| Argument | Meaning |
+| Example run | Where to look |
 |---|---|
-| `--gpus` / `--train-gpus` | GPU IDs, e.g. `0` or `0,1`. Use `--gpus` for serving and SFT training; `--train-gpus` for OPSD. Multi-GPU serving uses tensor parallelism. |
-| `--assistant-gpu` / `--user-gpu` | Assistant and User GPU IDs during SFT evaluation. |
-| `--role` | Service to launch: `user`, `teacher` (original checkpoint), or `student` (LoRA-enabled). |
-| `--model` | Config key for serving/training, e.g. `Qwen3-8B`; served API model name for evaluation, e.g. `Qwen/Qwen3-8B`. |
-| `--api-mode` / `--user-api-mode` | Evaluation request format: `openai` for compatible Chat Completions APIs, `openai_reasoning` for reasoning APIs, or `vllm` for local services (default). |
-| `--spec` | Configuration file, e.g. `configs/experiments.json` for the recorded experiment settings. |
-| `--mode` | Evaluation protocol: `single`, `multi`, `accumulation`, or `persistence`. |
-| `--domain` / `--domains` | One training domain, or evaluation domains such as `--domains math code`. Choices: `actions`, `code`, `database`, `math`. |
-| `--port` | Port for the model service being launched. |
-| `--base-url` / `--user-base-url` / `--teacher-url` | Assistant, User or Teacher endpoint for the corresponding command; use the service root without `/v1`. |
-| `--assistant-port` / `--user-port` / `--student-port` | Ports used by experiment launchers; match the corresponding services. `--student-port` is for OPSD. |
-| `--phase` | Run stage. OPSD defaults to `all` (quick check, training and evaluation); SFT examples use `train` and `evaluate`. |
-| `--output-root` | Result directory for evaluation; SFT output directory in `sft-config`; optional startup record directory in `serve_model.py`. |
-| `--opsd-config-dir` / `--matrix` | Saved OPSD configuration directory, and the SFT experiment configuration (`matched_sft.json`) generated from it. |
-| `--run-name` | Optional experiment group under `runs/`, useful for additional seeds or settings. |
-| `--workers` | Number of concurrent evaluation tasks (default: 4); adjust to the model service's capacity. |
+| Multi-turn smoke test | `runs/smoke/math/multi/` contains `full.jsonl`, readable conversations in `logs/` and scores in `summary/`. |
+| Single-turn evaluation | `runs/base/qwen3-8b/math/single/` contains a JSONL file and a `.summary.json` file per control. |
+| Intent-OPSD | `runs/qwen3-8b/math/` contains configurations, training artifacts and evaluation results. |
+| Matched SFT | `runs/sft/Qwen3-8B/math/` contains the paired baseline run. |
 
-Use each script's `--help` for its complete argument list.
+For both trained methods, open `evaluation/formal/summary.json` and
+`evaluation/formal/vs_base.json` under the run directory for scores and paired
+comparisons with Base.
 
-## Repository
+## 🗂️ Repository Layout
 
 | Path | Contents |
 |---|---|
-| [src/](src/README.md) | Shared implementation and dependencies |
-| [src/evaluation/](src/evaluation/README.md) | Single/multi-turn evaluation and analysis |
-| [src/opsd/](src/opsd/README.md), [baseline/](baseline/README.md) | Intent-OPSD and matched SFT |
-| [tasks/](tasks/README.md), [prompts/](prompts/README.md) | Domain verifiers and prompts |
-| [scripts/](scripts/README.md), [configs/](configs/README.md) | Experiment entrypoints and shared configuration |
-| [data/](data/README.md) | Frozen experiment inputs and asset setup instructions |
+| [data/](data/README.md) | Benchmark inputs, training pools and external data setup |
+| [scripts/](scripts/README.md) | Evaluation, serving and training commands |
+| [configs/](configs/README.md) | Model revisions, protocol defaults and experiment settings |
+| [src/](src/README.md) | Shared dialogue and model utilities |
+| [src/evaluation/](src/evaluation/README.md) | Single-turn and multi-turn evaluation, summaries and comparisons |
+| [src/opsd/](src/opsd/README.md) | Teacher admission, Student rollouts and distillation |
+| [baseline/](baseline/README.md) | Matched SFT baseline |
+| [tasks/](tasks/README.md) · [prompts/](prompts/README.md) | Domain verifiers and prompt templates |
 
-Generated outputs stay in ignored `runs/` and `outputs/` directories.
-This project builds on [Microsoft's Lost in Conversation codebase](https://github.com/microsoft/lost_in_conversation).
-The upstream copyright and [MIT license](LICENSE) are retained.
+---
+
+## 🙏 Acknowledgements
+
+We build on Microsoft's [Lost in Conversation](https://github.com/microsoft/lost_in_conversation)
+and thank the authors for releasing their code and tasks.
+
+## 📝 Citation
+
+If you use Intent-Eval or Intent-OPSD, please cite [our paper](https://arxiv.org/abs/2610.06496).
+
+```bibtex
+@misc{chen2026changedmindmodeldidnt,
+  title={You Changed Your Mind, The Model Didn't: Demystifying Intent in Multi-Turn Dialogue},
+  author={Junle Chen and Wei Chen and Zhengjun Huang and Zhoujin Tian and Yuxuan Liu and Kai Wang and Rui Chen and Xiaofang Zhou},
+  year={2026},
+  eprint={2610.06496},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2610.06496},
+}
+```
+
+## 📄 License
+
+This project retains the upstream [MIT license](LICENSE) and Microsoft copyright notice.
+
+<div align="center">
+
+[Website](https://junle-chen.github.io/intent-site/) · [Paper](https://arxiv.org/abs/2610.06496) · [Data](data/README.md)
+
+</div>
