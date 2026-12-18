@@ -12,7 +12,7 @@ and a training example.
 |---|---|
 | [actions/train.json](actions/train.json) | Actions training candidates. |
 | [actions/validation.json](actions/validation.json) | Actions validation candidates. |
-| `code/train.json` | Full Code training pool (not included). |
+| [code/train.json](https://huggingface.co/datasets/Junle-cs/Intent-OPSD-Train/blob/main/data/training/code/train.json) | Full Code training pool on Hugging Face (500 candidates). |
 | [code/train_sample.json](code/train_sample.json) | Code training example. |
 | [code/validation.json](code/validation.json) | Code validation candidates. |
 | [database/train.json](database/train.json) | Database training candidates before the reviewed corrections and admission. |

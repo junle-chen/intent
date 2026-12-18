@@ -23,7 +23,8 @@ Code includes validation data and a [training example](training/code/train_sampl
 
 - Download and place the Spider test-suite database variants under
   `spider/databases/`; see [Spider setup](spider/README.md).
-- Full Code training requires `training/code/train.json`, which is not included.
+- For Code training, follow the [download instructions](../README.md#intent-opsd)
+  to place all 500 candidates in `training/code/train.json`.
 - Obtain the model/tokenizer revisions in [configs/intent.json](../configs/intent.json)
   from their model providers.
 

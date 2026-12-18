@@ -10,7 +10,8 @@
 
 [![Project page](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://junle-chen.github.io/intent-site/)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.06496-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.06496)
-[![Dataset](https://img.shields.io/badge/Intent--Eval-Data-16836B?style=for-the-badge&logo=github&logoColor=white)](data/README.md)
+[![Intent-Eval on Hugging Face](https://img.shields.io/badge/Eval-16836B?style=for-the-badge&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/Junle-cs/Intent-Eval)
+[![Training data on Hugging Face](https://img.shields.io/badge/Train-176A87?style=for-the-badge&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/Junle-cs/Intent-OPSD-Train)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7353BA?style=for-the-badge)](LICENSE)
 
 <a href="https://junle-chen.github.io/intent-site/#setup"><img src="Fig/intent-eval.webp" alt="A chef considers buying two bags of onions instead of four. Rejecting the change keeps the total at $300. Accepting it changes the total to $150." width="100%" /></a>
@@ -189,6 +190,8 @@ Compare each path with its own baseline for the same model, domain and task set.
 
 ### Dataset
 
+Browse [Intent-Eval on Hugging Face](https://huggingface.co/datasets/Junle-cs/Intent-Eval)
+or use the [evaluation files](data/evaluation/README.md) included in this repository.
 Each source task has one proposed change and two reference answers. The main
 benchmark pairs **1,656 single-turn controls** with **1,656 multi-turn dialogues**
 per model.
@@ -252,10 +255,16 @@ divergence and updates only the Student's LoRA adapter.
 
 <a href="https://junle-chen.github.io/intent-site/#method"><img src="Fig/intent-opsd.webp" alt="Intent-OPSD selects tasks the Teacher solves in both versions, matches each dialogue to the active task, and trains the Student on its own answer prefixes." width="100%" /></a>
 
-The [data release](data/training/README.md) includes training and validation
-pools for Actions, Math and Database. Code includes validation data and a
-[training sample](data/training/code/train_sample.json). Full Code training
-requires `data/training/code/train.json`, which exceeds GitHub's file size limit.
+[Intent-OPSD-Train](https://huggingface.co/datasets/Junle-cs/Intent-OPSD-Train)
+contains **2,000 training candidates and 200 validation tasks** across four domains.
+The [GitHub checkout](data/training/README.md) includes all validation files
+and a [sample](data/training/code/train_sample.json) of the Code training pool.
+For Code training, download the full 500-task file from the repository root.
+
+```bash
+hf download Junle-cs/Intent-OPSD-Train data/training/code/train.json \
+  --repo-type dataset --local-dir .
+```
 
 **1. Prepare Teacher targets.** With the base model and User Simulator from
 [Quick Start](#run-one-multi-turn-task) running, generate and verify targets for
@@ -441,7 +450,10 @@ If you use Intent-Eval or Intent-OPSD, please cite [our paper](https://arxiv.org
 
 ## 📄 License
 
-This project retains the upstream [MIT license](LICENSE) and Microsoft copyright notice.
+The code retains the upstream [MIT license](LICENSE) and Microsoft copyright notice.
+See the [evaluation](https://huggingface.co/datasets/Junle-cs/Intent-Eval/blob/main/NOTICE.md)
+and [training](https://huggingface.co/datasets/Junle-cs/Intent-OPSD-Train/blob/main/NOTICE.md)
+data notices for source-specific terms.
 
 <div align="center">
 
